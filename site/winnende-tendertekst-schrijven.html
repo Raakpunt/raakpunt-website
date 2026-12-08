@@ -430,6 +430,10 @@
   .toc{background:var(--cream-deep);border-bottom:1px solid rgba(32,38,26,0.08);}
   .toc-inner{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding-block:16px;font-size:14.5px;font-weight:500;}
   .toc-inner .eyebrow{color:var(--blue-deep);margin-right:6px;}
+  .toc-inner{gap:10px;}
+  .toc-inner a.fase{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;background:var(--cream);border:1px solid rgba(32,38,26,0.12);opacity:1;font-weight:600;}
+  .toc-inner a.fase span{font-family:var(--font-mono);font-size:12px;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:500;}
+  .toc-inner a.fase:hover{border-color:var(--blue);}
   .toc-inner a{text-decoration:none;color:var(--ink);opacity:0.8;border-bottom:1px solid transparent;}
   .toc-inner a:hover{opacity:1;border-bottom-color:var(--blue);}
   section[id]{scroll-margin-top:80px;}
@@ -536,22 +540,20 @@
   </div>
 </section>
 
-<nav class="toc" aria-label="Op deze pagina">
+<nav class="toc" aria-label="Fases van het traject">
   <div class="wrap toc-inner">
-    <span class="eyebrow">Op deze pagina</span>
-    <a href="#vraag">De vraag achter de vraag</a>
-    <a href="#opbouw">Opbouw</a>
-    <a href="#schrijfregels">Schrijfregels</a>
-    <a href="#bewijs">Bewijs</a>
-    <a href="#valkuilen">Valkuilen</a>
-    <a href="#controle">Controle</a>
+    <a class="fase" href="#vraag"><span>01</span>Voorbereiden</a>
+    <a class="fase" href="#opbouw"><span>02</span>Opbouwen</a>
+    <a class="fase" href="#schrijfregels"><span>03</span>Schrijven</a>
+    <a class="fase" href="#bewijs"><span>04</span>Onderbouwen</a>
+    <a class="fase" href="#controle"><span>05</span>Controleren</a>
   </div>
 </nav>
 
 <section class="light-section" id="vraag">
   <div class="wrap narrow">
     <div class="section-head">
-      <div class="eyebrow">Voordat je schrijft</div>
+      <div class="eyebrow">Fase 1 · Voorbereiden</div>
       <h2>Begin bij de vraag achter de vraag</h2>
     </div>
     <p>Een aanbestedende dienst vraagt nooit zomaar iets. Achter elk gunningscriterium zit een doel: minder uitval, betere zorg, een soepele overgang. Wie dat doel begrijpt, schrijft een antwoord dat aansluit; wie alleen de vraag leest, schrijft een opsomming van wat hij al doet.</p>
@@ -563,16 +565,16 @@
 <section class="dark-section" id="opbouw">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">De vaste lijn</div>
+      <div class="eyebrow">Fase 2 · Opbouwen</div>
       <h2>De opbouw van een sterk antwoord</h2>
-      <p class="intro">Een sterk antwoord volgt steeds dezelfde lijn. Zo vindt de beoordelaar alles op de plek waar hij het verwacht.</p>
+      <p class="intro">Een sterk antwoord heeft een herkenbare lijn. Zo vindt de beoordelaar alles op de plek waar hij het verwacht.</p>
     </div>
   </div>
   <div class="opbouw-list">
-    <div class="werkwijze-step"><div class="num">01</div><h4>Waarom</h4><p>Twee zinnen die het doel van de opdrachtgever verbinden met dat van jouw organisatie.</p></div>
-    <div class="werkwijze-step"><div class="num">02</div><h4>De belofte</h4><p>Welk resultaat de opdrachtgever van je mag verwachten, zo concreet mogelijk.</p></div>
-    <div class="werkwijze-step"><div class="num">03</div><h4>De aanpak</h4><p>Wat je doet, wie het doet, wanneer en hoe vaak.</p></div>
-    <div class="werkwijze-step"><div class="num">04</div><h4>Meten en bijsturen</h4><p>Hoe je bijhoudt of het werkt, en wat je doet als het niet werkt.</p></div>
+    <div class="werkwijze-step"><div class="num">01</div><h4>Aansluiten op het doel</h4><p>Laat zien dat je begrijpt waar de opdrachtgever naartoe wil.</p></div>
+    <div class="werkwijze-step"><div class="num">02</div><h4>Een concrete belofte</h4><p>Welk resultaat de opdrachtgever van je mag verwachten.</p></div>
+    <div class="werkwijze-step"><div class="num">03</div><h4>De aanpak</h4><p>Wat je doet, wie het doet en wanneer.</p></div>
+    <div class="werkwijze-step"><div class="num">04</div><h4>Meten en bijsturen</h4><p>Hoe je bijhoudt of het werkt, en wat je doet als het anders loopt.</p></div>
     <div class="werkwijze-step"><div class="num">05</div><h4>Bewijs</h4><p>Waarom de beoordelaar mag geloven dat je dit waarmaakt.</p></div>
   </div>
 </section>
@@ -580,7 +582,7 @@
 <section class="light-section" id="schrijfregels">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">Schrijven</div>
+      <div class="eyebrow">Fase 3 · Schrijven</div>
       <h2>Zeven schrijfregels die punten opleveren</h2>
     </div>
     <ol class="regels">
@@ -590,7 +592,7 @@
       <li><strong>Houd zinnen kort.</strong> Bij voorkeur onder de twintig woorden.</li>
       <li><strong>Vermijd vaktaal en afkortingen</strong> die de beoordelaar niet kent.</li>
       <li><strong>Kies het getal boven het bijvoeglijk naamwoord.</strong> "Binnen twee uur" in plaats van "snel".</li>
-      <li><strong>Kies minder maatregelen en onderbouw ze beter.</strong> Drie maatregelen met een duidelijk resultaat en bewijs scoren hoger dan zes losse beloftes.</li>
+      <li><strong>Kies minder maatregelen en onderbouw ze beter.</strong> Een paar maatregelen met een duidelijk resultaat en bewijs overtuigen meer dan een lange lijst beloftes.</li>
     </ol>
   </div>
 </section>
@@ -600,7 +602,7 @@
     <div class="split">
       <div>
         <div class="section-head" style="margin-bottom:28px;">
-          <div class="eyebrow">Overtuigen</div>
+          <div class="eyebrow">Fase 4 · Onderbouwen</div>
           <h2>Bewijs dat overtuigt</h2>
         </div>
         <p>Een beoordelaar wil geloven dat je doet wat je belooft. Dat vertrouwen bouw je op met bewijs, het liefst van verschillende soorten.</p>
@@ -609,7 +611,7 @@
       <div class="borg">
         <h3>Drie soorten bewijs</h3>
         <ul>
-          <li><strong>Cijfers uit je eigen praktijk,</strong> met de noemer, de locatie en de peildatum erbij.</li>
+          <li><strong>Cijfers uit je eigen praktijk,</strong> met de context erbij: waar, bij hoeveel mensen en wanneer.</li>
           <li><strong>Ervaringen van je eigen klanten of deelnemers,</strong> op naam van de organisatie.</li>
           <li><strong>Landelijke cijfers en onderzoek,</strong> maar alleen naast je eigen bewijs, nooit in plaats daarvan.</li>
         </ul>
@@ -621,14 +623,14 @@
 <section class="light-section" id="valkuilen">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">Uit de praktijk</div>
+      <div class="eyebrow">Fase 4 · Onderbouwen</div>
       <h2>Valkuilen die punten kosten</h2>
     </div>
     <div class="taken-grid">
       <div class="taak"><div class="num">01</div><h3>Een praktijkvoorbeeld zonder handelen</h3><p>Een mooi resultaat, maar de beoordelaar ziet niet wie wat deed en waarom.</p></div>
-      <div class="taak"><div class="num">02</div><h3>Een cijfer zonder context</h3><p>"64% vindt werk" zegt weinig zonder te weten waar, bij hoeveel mensen en wanneer.</p></div>
-      <div class="taak"><div class="num">03</div><h3>Een procesnorm als belofte</h3><p>"Binnen tien werkdagen een vervolgstap" is een afspraak over je proces. Zet er een meetbaar resultaat naast.</p></div>
-      <div class="taak"><div class="num">04</div><h3>Vaag waar een getal kan</h3><p>"Voldoende medewerkers" is moeilijk te beoordelen; een aantal per locatie, gekoppeld aan het rooster van de opdrachtgever, wel.</p></div>
+      <div class="taak"><div class="num">02</div><h3>Een cijfer zonder context</h3><p>"90% is tevreden" zegt weinig zonder te weten wie er is gevraagd, hoeveel mensen en wanneer.</p></div>
+      <div class="taak"><div class="num">03</div><h3>Een procesnorm als belofte</h3><p>"Wij reageren binnen 24 uur" is een afspraak over je proces. Laat ook zien wat het oplevert voor de opdrachtgever.</p></div>
+      <div class="taak"><div class="num">04</div><h3>Vaag waar een getal kan</h3><p>"Voldoende medewerkers" is moeilijk te beoordelen; een concreet aantal, afgestemd op de vraag van de opdrachtgever, wel.</p></div>
       <div class="taak"><div class="num">05</div><h3>Een gemiste deelvraag</h3><p>Een onderdeel van een opsomming dat geen eigen alinea krijgt, mist de beoordelaar meteen.</p></div>
       <div class="taak taak-cta"><h3>Twijfel je over je eigen tekst?</h3><p>Ik review je concept op winkans en volledigheid, met concrete voorstellen.</p><a class="tekstlink" href="index.html#contact">Vraag een review aan →</a></div>
     </div>
@@ -638,7 +640,7 @@
 <section class="dark-section" id="controle">
   <div class="wrap narrow">
     <div class="section-head">
-      <div class="eyebrow">Vóór je indient</div>
+      <div class="eyebrow">Fase 5 · Controleren</div>
       <h2>Lees elk antwoord met de ogen van de beoordelaar</h2>
     </div>
     <ul class="checklist">
