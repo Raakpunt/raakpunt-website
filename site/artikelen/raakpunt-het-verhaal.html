@@ -6,10 +6,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <title>Raakpunt… het verhaal | Raakpunt</title>
-<meta name="description" content="Vanaf vandaag, 1 september 2026, is mijn bedrijf Raakpunt live en geopend :) Het is de waardevolle uitkomst na zes maanden van oriëntatie en reflectie.…">
+<meta name="description" content="Vanaf vandaag, 1 september 2026, is mijn bedrijf Raakpunt live en geopend :) Het is de waardevolle uitkomst na zes maanden van oriëntatie en reflectie…">
 <link rel="canonical" href="https://www.raakpunt.com/artikelen/raakpunt-het-verhaal.html">
 <meta property="og:title" content="Raakpunt… het verhaal | Raakpunt">
-<meta property="og:description" content="Vanaf vandaag, 1 september 2026, is mijn bedrijf Raakpunt live en geopend :) Het is de waardevolle uitkomst na zes maanden van oriëntatie en reflectie.…">
+<meta property="og:description" content="Vanaf vandaag, 1 september 2026, is mijn bedrijf Raakpunt live en geopend :) Het is de waardevolle uitkomst na zes maanden van oriëntatie en reflectie…">
 <meta property="og:url" content="https://www.raakpunt.com/artikelen/raakpunt-het-verhaal.html">
 <meta property="og:site_name" content="Raakpunt">
 <meta property="og:type" content="article">
@@ -415,8 +415,9 @@
 
 
   /* ---------- ARTIKELEN ---------- */
-  .art-hero{background:var(--ink);color:var(--cream);}
-  .art-hero .wrap{padding-block:80px 64px;}
+  .art-hero{background:var(--ink);color:var(--cream);padding-block:0;}
+  .art-hero .wrap{padding-block:72px 60px;}
+  @media (max-width:640px){ .art-hero .wrap{padding-block:48px 40px;} .art-body p{font-size:17px;} }
   .art-hero .eyebrow{color:var(--sage-pale);margin-bottom:20px;display:flex;align-items:center;gap:10px;}
   .art-hero .eyebrow .rule{width:34px;height:1px;background:currentColor;display:inline-block;opacity:.65;}
   .art-hero h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.1;color:var(--cream);max-width:24ch;}

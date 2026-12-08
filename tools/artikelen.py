@@ -34,8 +34,9 @@ REEKSEN = {
 
 EXTRA_CSS = """
   /* ---------- ARTIKELEN ---------- */
-  .art-hero{background:var(--ink);color:var(--cream);}
-  .art-hero .wrap{padding-block:80px 64px;}
+  .art-hero{background:var(--ink);color:var(--cream);padding-block:0;}
+  .art-hero .wrap{padding-block:72px 60px;}
+  @media (max-width:640px){ .art-hero .wrap{padding-block:48px 40px;} .art-body p{font-size:17px;} }
   .art-hero .eyebrow{color:var(--sage-pale);margin-bottom:20px;display:flex;align-items:center;gap:10px;}
   .art-hero .eyebrow .rule{width:34px;height:1px;background:currentColor;display:inline-block;opacity:.65;}
   .art-hero h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.1;color:var(--cream);max-width:24ch;}
@@ -125,7 +126,7 @@ def intro(art, lengte=170):
         tekst += " " + platte_tekst(art["regels"][1])
     if len(tekst) <= lengte:
         return tekst
-    kort = tekst[:lengte].rsplit(" ", 1)[0].rstrip(",;:")
+    kort = tekst[:lengte].rsplit(" ", 1)[0].rstrip(",;:.!?\"' ")
     return kort + "…"
 
 
