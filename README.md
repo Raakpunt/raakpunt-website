@@ -32,3 +32,14 @@ Op `main` komt niets rechtstreeks; die tak kan alleen via een pull request veran
 ## Toegang
 
 De FTP-gegevens staan alleen in de geheimen van deze repository (Settings, Secrets and variables, Actions): `FTP_SERVER`, `FTP_USERNAME` en `FTP_PASSWORD`.
+
+## Artikelen
+
+De pagina's in `site/artikelen/` en het blok "Artikelen" op de homepage worden gemaakt door `tools/artikelen.py`. Pas ze niet met de hand aan.
+
+Een artikel toevoegen:
+1. Maak in `content/artikelen/` een bestand `JJJJ-MM-DD-slug.md` met bovenaan `slug`, `titel`, `datum`, `linkedin` (het nummer uit de link van de post), `rubriek` (Vertrouwenswerk, Tenderwerk of Mijn pad) en eventueel `reeks`. Daaronder elke alinea op een eigen regel; een link schrijf je als `[tekst](url)`. Een afbeelding zet je in `site/artikelen/img/` en op een eigen regel als `![beschrijving](img/bestand.jpg)`; de eerste afbeelding wordt ook het voorbeeldplaatje bij delen.
+2. Draai `python3 tools/artikelen.py`.
+3. Commit de bron en de gegenereerde pagina's samen in een pull request.
+
+Het overzicht toont geen datums; de datum staat alleen in het artikel zelf.
