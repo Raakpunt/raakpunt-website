@@ -408,6 +408,24 @@
   .btn-submit:hover{background:var(--sage-deep);}
   .form-note{font-size:12px;color:var(--paper-text);opacity:0.8;margin-top:12px;text-align:center;}
 
+
+  /* ---------- HULPMIDDELEN-STROOK ---------- */
+  .hulp-strook{background:var(--cream-deep);padding-block:0 56px;}
+  .hulp-groepen{display:grid;grid-template-columns:3fr 2fr;gap:28px;margin-top:-44px;position:relative;z-index:3;}
+  @media (max-width:980px){ .hulp-groepen{grid-template-columns:1fr;margin-top:-32px;} }
+  .hulp-label{font-family:var(--font-mono);font-size:12.5px;letter-spacing:0.16em;text-transform:uppercase;font-weight:500;color:var(--cream);background:var(--ink);display:inline-block;padding:7px 14px;}
+  .hulp-groep.medewerkers .hulp-label{background:var(--sage-deep);}
+  .hulp-kaarten{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(32,38,26,0.1);box-shadow:0 18px 40px rgba(22,29,19,0.14);}
+  .hulp-groep.medewerkers .hulp-kaarten{grid-template-columns:repeat(2,1fr);}
+  @media (max-width:700px){ .hulp-kaarten,.hulp-groep.medewerkers .hulp-kaarten{grid-template-columns:1fr;} }
+  .hulp-kaart{display:flex;flex-direction:column;gap:10px;background:var(--cream);padding:26px 24px 24px;text-decoration:none;border-top:4px solid var(--amber);transition:transform .15s ease, background .2s ease;}
+  .hulp-groep.medewerkers .hulp-kaart{border-top-color:var(--sage);}
+  .hulp-kaart:hover{transform:translateY(-3px);background:#fff;}
+  .hulp-titel{font-family:var(--font-display);font-weight:700;font-size:1.22rem;line-height:1.2;color:var(--ink);}
+  .hulp-tekst{font-size:14.5px;line-height:1.5;color:var(--paper-text);}
+  .hulp-pijl{margin-top:auto;padding-top:6px;font-weight:600;font-size:14px;color:var(--amber-deep);}
+  .hulp-groep.medewerkers .hulp-pijl{color:var(--sage-deep);}
+
   footer{
     background:var(--ink);
     color:#9EA891;
@@ -460,11 +478,47 @@
       <a class="btn btn-primary" href="index.html#contact">Neem contact op</a>
       <a class="btn btn-ghost" href="kennisbank-vertrouwenswerk.html" style="color:var(--cream);">Kennisbank vertrouwenswerk</a>
     </div>
-    <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:14.5px;font-weight:600;">
-      <a href="kennisbank-vertrouwenswerk.html#checklist" style="color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.55);padding-bottom:2px;">Voor werkgevers: checklist →</a>
-      <a href="kennisbank-vertrouwenswerk.html#wijzer" style="color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.55);padding-bottom:2px;">Welke route past bij mij? →</a>
-      <a href="wat-doet-een-extern-vertrouwenspersoon.html" style="color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.55);padding-bottom:2px;">Wat doet een extern vertrouwenspersoon? →</a>
-      <a href="Raakpunt_Extern_vertrouwenspersoon_onepager.pdf" download="Raakpunt_Extern_vertrouwenspersoon_onepager.pdf" style="color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.55);padding-bottom:2px;">Onepager (PDF) ↓</a>
+  </div>
+</section>
+
+<section class="hulp-strook" id="hulpmiddelen" aria-label="Hulpmiddelen">
+  <div class="wrap">
+    <div class="hulp-groepen">
+      <div class="hulp-groep">
+        <div class="hulp-label">Voor werkgevers</div>
+        <div class="hulp-kaarten">
+          <a class="hulp-kaart" href="wat-doet-een-extern-vertrouwenspersoon.html">
+            <span class="hulp-titel">Wat doet een extern vertrouwenspersoon?</span>
+            <span class="hulp-tekst">Taken, grenzen, intern of extern en wat de wet vraagt.</span>
+            <span class="hulp-pijl">Lees meer →</span>
+          </a>
+          <a class="hulp-kaart" href="kennisbank-vertrouwenswerk.html#checklist">
+            <span class="hulp-titel">Checklist voor werkgevers</span>
+            <span class="hulp-tekst">Wat je als werkgever regelt rond sociale veiligheid.</span>
+            <span class="hulp-pijl">Naar de checklist →</span>
+          </a>
+          <a class="hulp-kaart" href="Raakpunt_Extern_vertrouwenspersoon_onepager.pdf" download="Raakpunt_Extern_vertrouwenspersoon_onepager.pdf">
+            <span class="hulp-titel">Onepager (PDF)</span>
+            <span class="hulp-tekst">Mijn aanpak op één A4, handig om intern te delen.</span>
+            <span class="hulp-pijl">Download ↓</span>
+          </a>
+        </div>
+      </div>
+      <div class="hulp-groep medewerkers">
+        <div class="hulp-label">Voor medewerkers</div>
+        <div class="hulp-kaarten">
+          <a class="hulp-kaart" href="kennisbank-vertrouwenswerk.html#wijzer">
+            <span class="hulp-titel">Welke route past bij mij?</span>
+            <span class="hulp-tekst">Een paar korte vragen wijzen je de weg. Je antwoorden worden nergens opgeslagen.</span>
+            <span class="hulp-pijl">Naar de doorverwijswijzer →</span>
+          </a>
+          <a class="hulp-kaart" href="kennisbank-vertrouwenswerk.html">
+            <span class="hulp-titel">Kennisbank vertrouwenswerk</span>
+            <span class="hulp-tekst">Wet- en regelgeving per onderwerp, met de officiële bron.</span>
+            <span class="hulp-pijl">Naar de kennisbank →</span>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -538,19 +592,6 @@
       <h4>Iedere medewerker</h4>
       <p>Een laagdrempelig, onafhankelijk aanspreekpunt, met vertrouwelijkheid als uitgangspunt.</p>
     </div>
-    </div>
-  </div>
-</section>
-
-<section class="light-section" id="hulpmiddelen">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Hulp bij de eerste stap</div>
-      <h2>Weet je niet waar je terecht kunt?</h2>
-    </div>
-    <p style="max-width:62ch;">De doorverwijswijzer stelt een paar korte vragen en laat zien welke route bij jouw situatie past, binnen je organisatie of daarbuiten. Je antwoorden worden nergens opgeslagen.</p>
-    <div class="ctas" style="margin-top:24px;display:flex;gap:16px;flex-wrap:wrap;">
-      <a class="btn btn-primary" href="kennisbank-vertrouwenswerk.html#wijzer">Naar de doorverwijswijzer</a>
     </div>
   </div>
 </section>
