@@ -479,9 +479,34 @@
   /* ---------- INSCHRIJFCHECK ---------- */
   .check-layout{display:grid;grid-template-columns:1.25fr 0.75fr;gap:40px;align-items:start;}
   @media (max-width:900px){ .check-layout{grid-template-columns:1fr;} }
-  .check-voortgang{display:flex;align-items:center;gap:16px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:0.06em;color:var(--blue-deep);margin-bottom:22px;}
-  .vg-balk{flex:1;height:6px;background:var(--cream-deep);position:relative;overflow:hidden;}
-  .vg-balk span{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--blue);transition:width .25s ease;}
+  /* Voortgang: blijft onder de kop staan tijdens het invullen */
+  .check-voortgang{position:sticky;top:var(--hdr,74px);z-index:20;background:var(--cream);padding:16px 0 14px;margin-bottom:22px;border-bottom:1px solid rgba(32,38,26,0.1);}
+  .vg-kop{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:12px;}
+  .vg-tekst{font-family:var(--font-mono);font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:var(--blue-deep);}
+  .vg-tekst b{font-weight:600;color:var(--ink);}
+  .vg-naar{font-size:14px;font-weight:600;color:var(--blue-deep);text-decoration:none;border-bottom:1.5px solid var(--blue);}
+  .vg-naar[hidden]{display:none;}
+  .vg-stappen{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .vg-segs{display:grid;grid-template-columns:1fr 1fr;gap:4px;}
+  .vg-seg{appearance:none;border:0;background:none;padding:6px 0;cursor:pointer;display:block;width:100%;}
+  .vg-seg::before{content:"";display:block;height:8px;background:var(--cream-deep);transition:background .2s ease;}
+  .vg-seg:hover::before{background:#d6dde3;}
+  .vg-seg.klaar::before{background:var(--blue);}
+  .vg-seg:focus-visible{outline:2px solid var(--blue-deep);outline-offset:2px;}
+  .vg-label{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:13px;color:var(--paper-text);}
+  .vg-letter{font-family:var(--font-mono);font-size:11px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue-deep);display:inline-flex;align-items:center;justify-content:center;flex:none;transition:all .2s ease;}
+  .vg-groep.klaar .vg-letter{background:var(--blue);border-color:var(--blue);color:#fff;}
+  .vg-groep.klaar .vg-label{color:var(--ink);}
+  @media (max-width:560px){
+    .vg-naam{display:none;}
+    .vg-stappen{gap:8px;}
+    .check-voortgang{padding:12px 0 10px;}
+    .vg-kop{margin-bottom:8px;}
+  }
+  @media (min-width:901px){ .vg-naar{display:none;} }
+  .vraag{scroll-margin-top:calc(var(--hdr,74px) + 130px);}
+  .vraag:has(input:checked){border-left-color:var(--blue-deep);}
+  .vraag:has(input:checked) .vraag-nr::after{content:" \2713";color:var(--blue);}
   .thema{border:none;margin:0 0 28px;padding:0;}
   .thema legend{font-family:var(--font-display);font-weight:700;font-size:1.35rem;color:var(--ink);display:flex;align-items:center;gap:12px;margin-bottom:14px;padding:0;}
   .thema-letter{font-family:var(--font-mono);font-size:13px;font-weight:500;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none;}
@@ -567,7 +592,10 @@
   <div class="wrap">
     <div class="check-layout">
       <form class="check" id="checkform" novalidate>
-        <div class="check-voortgang" aria-live="polite"><span id="vg-tekst">0 van 8 beantwoord</span><span class="vg-balk"><span id="vg-vul"></span></span></div>
+        <div class="check-voortgang" id="voortgang">
+          <div class="vg-kop"><span class="vg-tekst" id="vg-tekst" aria-live="polite"><b>0</b> van 8 beantwoord</span><a class="vg-naar" id="vg-naar" href="#uitslag" hidden>Naar je uitkomst &darr;</a></div>
+          <div class="vg-stappen" id="vg-stappen"></div>
+        </div>
         <div id="vragen"></div>
         <div class="check-acties">
           <button type="button" class="btn btn-dark" id="opnieuw">Opnieuw beginnen</button>
@@ -655,6 +683,28 @@
   html += '</fieldset>';
   vragenEl.innerHTML = html;
 
+  // Voortgang: per thema twee segmenten; klik springt naar de vraag
+  var segs = {}, groepen = {}, stapEl = document.getElementById('vg-stappen');
+  Object.keys(D.thema).forEach(function(t){
+    var g = document.createElement('div'); g.className = 'vg-groep';
+    var sw = document.createElement('div'); sw.className = 'vg-segs';
+    D.vragen.forEach(function(v, i){
+      if (v.t !== t) return;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'vg-seg';
+      b.setAttribute('aria-label', 'Ga naar vraag '+(i+1)+': '+v.q);
+      b.addEventListener('click', function(){
+        var el = document.getElementById('v-'+v.id); el.scrollIntoView({behavior:'smooth', block:'start'});
+        var inp = el.querySelector('input:checked') || el.querySelector('input'); if (inp) inp.focus({preventScroll:true});
+      });
+      segs[v.id] = b; sw.appendChild(b);
+    });
+    var l = document.createElement('div'); l.className = 'vg-label';
+    l.innerHTML = '<span class="vg-letter">'+esc(t)+'</span><span class="vg-naam">'+esc(D.thema[t].naam)+'</span>';
+    g.appendChild(sw); g.appendChild(l); stapEl.appendChild(g); groepen[t] = g;
+  });
+  // Hoogte van de vaste kop, zodat de voortgang er precies onder blijft staan
+  function kopHoogte(){ var k = document.querySelector('header'); if (k) document.documentElement.style.setProperty('--hdr', k.offsetHeight+'px'); }
+  kopHoogte(); window.addEventListener('resize', kopHoogte);
   function lees(){
     var a = {}; D.vragen.forEach(function(v){ var c = document.querySelector('input[name="'+v.id+'"]:checked'); if (c) a[v.id] = +c.value; });
     return a;
@@ -662,10 +712,13 @@
   function niveau(s){ return s >= 4 ? 'goed' : s >= 2 ? 'matig' : 'zwak'; }
   function toon(){
     var a = lees(), n = Object.keys(a).length;
-    document.getElementById('vg-tekst').textContent = n+' van '+D.vragen.length+' beantwoord';
-    document.getElementById('vg-vul').style.width = (n/D.vragen.length*100)+'%';
-    if (n < D.vragen.length){
-      uitEl.innerHTML = '<div class="uitslag-leeg"><div class="eyebrow">Je uitkomst</div><p>Beantwoord alle acht vragen. Je uitkomst verschijnt hier, met per thema een korte toelichting.</p></div>';
+    var rest = D.vragen.length - n;
+    document.getElementById('vg-tekst').innerHTML = rest ? '<b>'+n+'</b> van '+D.vragen.length+' beantwoord' : '<b>Alle vragen</b> beantwoord';
+    document.getElementById('vg-naar').hidden = !!rest;
+    D.vragen.forEach(function(v){ segs[v.id].classList.toggle('klaar', v.id in a); });
+    Object.keys(groepen).forEach(function(t){ groepen[t].classList.toggle('klaar', D.vragen.every(function(v){ return v.t !== t || v.id in a; })); });
+    if (rest){
+      uitEl.innerHTML = '<div class="uitslag-leeg"><div class="eyebrow">Je uitkomst</div><p>Beantwoord alle acht vragen. Je uitkomst verschijnt hier, met per thema een korte toelichting.</p><p style="margin-top:12px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--blue-deep);">Nog '+rest+' '+(rest===1?'vraag':'vragen')+' te gaan</p></div>';
       return;
     }
     var totaal = 0, per = {A:0,B:0,C:0,D:0};
