@@ -47,6 +47,8 @@ EXTRA_CSS = """
   .art-body{padding-block:64px 40px;}
   .art-body p{max-width:66ch;font-size:18px;line-height:1.75;color:var(--ink-text);margin:0 0 20px;}
   .art-body a{color:var(--sage-deep);}
+  .art-fig{margin:28px 0 32px;max-width:560px;}
+  .art-fig img{width:100%;height:auto;display:block;}
   .art-body hr{border:0;text-align:left;max-width:66ch;margin:32px 0;}
   .art-body hr::after{content:"· · ·";color:var(--sage);letter-spacing:.3em;font-size:18px;}
   .art-reeks{max-width:66ch;background:var(--cream-deep);border-left:3px solid var(--sage);padding:22px 26px;margin:36px 0 0;}
@@ -93,6 +95,8 @@ def lees_artikelen():
         if kop["rubriek"] not in RUBRIEKEN:
             raise SystemExit(f"Onbekende rubriek {kop['rubriek']} in {pad}")
         kop["regels"] = [r.strip() for r in m.group(2).split("\n") if r.strip()]
+        kop["beelden"] = [b for r in kop["regels"] for b in re.findall(r"^!\[[^\]]*\]\(([^)]+)\)$", r)]
+        kop["tekstregels"] = [r for r in kop["regels"] if not r.startswith("![")]
         arts.append(kop)
     arts.sort(key=lambda a: a["datum"], reverse=True)
     return arts
@@ -121,9 +125,9 @@ def platte_tekst(tekst):
 
 
 def intro(art, lengte=170):
-    tekst = platte_tekst(art["regels"][0])
-    if len(tekst) < 90 and len(art["regels"]) > 1:
-        tekst += " " + platte_tekst(art["regels"][1])
+    tekst = platte_tekst(art["tekstregels"][0])
+    if len(tekst) < 90 and len(art["tekstregels"]) > 1:
+        tekst += " " + platte_tekst(art["tekstregels"][1])
     if len(tekst) <= lengte:
         return tekst
     kort = tekst[:lengte].rsplit(" ", 1)[0].rstrip(",;:.!?\"' ")
@@ -216,8 +220,11 @@ def bouw_artikel(art, arts):
     ouder = arts[idx + 1] if idx + 1 < len(arts) else None
     alinea = []
     for regel in art["regels"]:
+        beeld = re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", regel)
         if regel.replace(" ", "") in ("···", "..."):
             alinea.append("<hr>")
+        elif beeld:
+            alinea.append(f'<figure class="art-fig"><img src="{html.escape(beeld.group(2))}" alt="{html.escape(beeld.group(1))}" loading="lazy" width="1080" height="1350"></figure>')
         else:
             alinea.append(f"<p>{inline(regel)}</p>")
     reeks = ""
@@ -267,8 +274,11 @@ def bouw_artikel(art, arts):
         "author": {"@type": "Person", "name": "Daan Kamerbeek", "url": f"{DOMEIN}/"},
         "publisher": {"@type": "Organization", "name": "Raakpunt", "url": f"{DOMEIN}/"},
     }
+    if art["beelden"]:
+        ld["image"] = f"{DOMEIN}/artikelen/{art['beelden'][0]}"
     extra = (f'<meta property="og:type" content="article">\n'
-             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
+             + (f'<meta property="og:image" content="{DOMEIN}/artikelen/{art["beelden"][0]}">\n' if art["beelden"] else "")
+             + f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
     return pagina(f"{art['titel']} | Raakpunt", intro(art, 155), canoniek, inhoud, extra)
 
 
