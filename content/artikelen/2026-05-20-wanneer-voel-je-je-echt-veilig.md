@@ -12,4 +12,4 @@ Hoewel dit inzicht uiteraard niet als een shock kwam, zorgde het wel voor een di
 Deze opleiding zet niet enkel vakinhoudelijk iets in beweging bij mij, maar houdt me ook persoonlijk scherp. Hoe blijf je oordeelloos aanwezig? Hoe voorkom je dat je invult voor de ander of direct in de oplos-stand gaat? En hoe creëren organisaties eigenlijk écht een sociaal veilige omgeving waarin ongewenste omgangsvormen en integriteit bespreekbaar gemaakt kan worden?
 Nieuwsgierig als ik ben, daarom de volgende vraag:
 Heb jij in jouw werkomgeving ervaren wat het verschil maakt tussen een veilige en onveilige omgeving?
-Ik ben benieuwd naar jouw visie of ervaringen — openbaar of privé mag natuurlijk ook.
+Ik ben benieuwd naar jouw visie of ervaringen; openbaar of privé mag natuurlijk ook.
