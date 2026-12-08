@@ -392,6 +392,16 @@
   }
   .btn-submit:hover{background:var(--sage-deep);}
   .form-note{font-size:12px;color:var(--paper-text);opacity:0.8;margin-top:12px;text-align:center;}
+  .form-status{margin:14px 0 0;font-size:14.5px;color:var(--ink-text);}
+  .form-status:empty{display:none;}
+  .form-status.fout{color:#8A2E1E;}
+  .form-status a{color:var(--sage-deep);}
+  .btn-submit[disabled]{opacity:.6;cursor:wait;}
+  .contact-form .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;}
+  .contact-form.klaar{align-self:start;}
+  .form-bedankt{padding:12px 0;}
+  .form-bedankt h3{font-family:var(--font-display);font-size:1.4rem;color:var(--ink);margin:0 0 10px;}
+  .form-bedankt p{margin:0;color:var(--paper-text);}
 
   footer{
     background:var(--ink);
@@ -652,7 +662,9 @@
         </div>
       </div>
     </div>
-    <form class="contact-form" id="contactForm">
+    <form class="contact-form" id="contactForm" action="contact.php" method="post" novalidate>
+      <div class="hp" aria-hidden="true"><label for="f-website">Laat dit veld leeg</label><input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="t" value="0">
       <div class="form-title">Stuur een bericht</div>
       <div class="form-row">
         <div class="form-group">
@@ -689,7 +701,8 @@
         <textarea id="f-bericht" name="bericht" placeholder="Beschrijf kort je vraag of situatie..." required></textarea>
       </div>
       <button class="btn-submit" type="submit">Verstuur bericht →</button>
-      <p class="form-note">Dit opent je eigen e-mailprogramma met het bericht al ingevuld, verzonden wordt er pas als je dat zelf bevestigt. Je gegevens worden uitsluitend gebruikt om op je bericht te reageren.</p>
+      <p class="form-status" role="status" aria-live="polite"></p>
+      <p class="form-note">Je bericht komt rechtstreeks in mijn mailbox en wordt niet op de website bewaard. Je gegevens worden uitsluitend gebruikt om op je bericht te reageren.</p>
     </form>
   </div>
 </section>
@@ -712,22 +725,43 @@
 (function(){
   var form = document.getElementById('contactForm');
   if (!form) return;
+  form.style.position = 'relative';
+  form.elements['t'].value = String(Date.now());
+  var status = form.querySelector('.form-status'), knop = form.querySelector('.btn-submit');
+  function v(name){ return (form.elements[name] && form.elements[name].value || '').trim(); }
+  function mailtoLink(){
+    var dienst = v('dienst');
+    var regels = ['Naam: ' + v('voornaam') + ' ' + v('achternaam'), 'E-mail: ' + v('email'),
+      v('organisatie') ? 'Organisatie: ' + v('organisatie') : null, dienst ? 'Interesse: ' + dienst : null, '', v('bericht')].filter(function(x){return x !== null;});
+    return 'mailto:daan@raakpunt.com?subject=' + encodeURIComponent('Contactformulier website' + (dienst ? ' (' + dienst + ')' : '')) + '&body=' + encodeURIComponent(regels.join('\n'));
+  }
+  function meld(tekst, fout, metMail){
+    status.className = 'form-status' + (fout ? ' fout' : '');
+    status.textContent = tekst;
+    if (metMail){
+      status.appendChild(document.createTextNode(' Je kunt je bericht ook '));
+      var a = document.createElement('a'); a.href = mailtoLink(); a.textContent = 'met je eigen mailprogramma versturen';
+      status.appendChild(a); status.appendChild(document.createTextNode(' of mailen naar daan@raakpunt.com.'));
+    }
+  }
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    function v(name){ return (form.elements[name] && form.elements[name].value || '').trim(); }
-    var voornaam = v('voornaam'), achternaam = v('achternaam'), email = v('email');
-    var organisatie = v('organisatie'), dienst = v('dienst'), bericht = v('bericht');
-    var subject = 'Contactformulier website' + (dienst ? ' (' + dienst + ')' : '');
-    var bodyLines = [
-      'Naam: ' + voornaam + ' ' + achternaam,
-      'E-mail: ' + email,
-      organisatie ? 'Organisatie: ' + organisatie : null,
-      dienst ? 'Interesse: ' + dienst : null,
-      '',
-      bericht
-    ].filter(Boolean);
-    var mailto = 'mailto:daan@raakpunt.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyLines.join('\n'));
-    window.location.href = mailto;
+    if (!v('voornaam') || !v('achternaam') || !v('email') || !v('bericht')) { meld('Vul je naam, e-mailadres en bericht in.', true); return; }
+    if (form.elements['email'].validity && !form.elements['email'].validity.valid) { meld('Dit e-mailadres lijkt niet te kloppen.', true); return; }
+    knop.disabled = true; meld('Bezig met versturen…', false);
+    fetch(form.getAttribute('action'), { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      .then(function(r){ return r.json().catch(function(){ return { ok: false }; }).then(function(d){ return { status: r.status, d: d }; }); })
+      .then(function(res){
+        if (res.d && res.d.ok){
+          form.classList.add('klaar'); form.innerHTML = '<div class="form-bedankt"><h3>Dank je wel</h3><p></p></div>';
+          form.querySelector('.form-bedankt p').textContent = res.d.melding || 'Je bericht is verstuurd. Ik reageer binnen één werkdag.';
+          return;
+        }
+        knop.disabled = false;
+        var bekend = res.status === 400 || res.status === 429;
+        meld((res.d && res.d.melding) || 'Versturen lukte niet.', true, !bekend);
+      })
+      .catch(function(){ knop.disabled = false; meld('Versturen lukte niet.', true, true); });
   });
 })();
 </script>
