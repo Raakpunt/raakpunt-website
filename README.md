@@ -43,3 +43,5 @@ Een artikel toevoegen:
 3. Commit de bron en de gegenereerde pagina's samen in een pull request.
 
 Het overzicht toont geen datums; de datum staat alleen in het artikel zelf.
+
+Hetzelfde script schrijft `site/sitemap.xml`. Een nieuwe vaste pagina voeg je toe aan `VASTE_PAGINAS` in `tools/artikelen.py`.
