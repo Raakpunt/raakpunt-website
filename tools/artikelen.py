@@ -346,7 +346,8 @@ def bouw_homepageblok(arts):
 
 
 VASTE_PAGINAS = ["", "dienst-organisatieadvies.html", "dienst-vertrouwenspersoon.html",
-                 "dienst-coaching-en-training.html", "kennisbank-vertrouwenswerk.html", "artikelen/"]
+                 "dienst-coaching-en-training.html", "kennisbank-vertrouwenswerk.html",
+                 "wat-doet-een-extern-vertrouwenspersoon.html", "artikelen/"]
 
 
 def bouw_sitemap(arts):
