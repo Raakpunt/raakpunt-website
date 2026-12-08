@@ -6,6 +6,7 @@ daarna elke regel een alinea). Uitvoer:
   site/artikelen/index.html        overzicht, nieuwste eerst, zonder datums
   site/artikelen/<slug>.html       een pagina per artikel, met datum en link naar LinkedIn
   site/index.html                  blok met de drie nieuwste artikelen tussen de ARTIKELEN-markeringen
+  site/sitemap.xml                 alle pagina's, artikelen met datum
 
 Opmaak, kop en voet worden overgenomen uit site/index.html, zodat menu en huisstijl gelijk blijven.
 Gebruik: python3 tools/artikelen.py
@@ -177,6 +178,10 @@ def pagina(titel, beschrijving, canoniek, inhoud, extra_head=""):
 <meta property="og:description" content="{html.escape(beschrijving)}">
 <meta property="og:url" content="{canoniek}">
 <meta property="og:site_name" content="Raakpunt">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 {extra_head}<style>{stijl}{EXTRA_CSS}</style>
 </head>
 <body>
@@ -277,7 +282,8 @@ def bouw_artikel(art, arts):
     if art["beelden"]:
         ld["image"] = f"{DOMEIN}/artikelen/{art['beelden'][0]}"
     extra = (f'<meta property="og:type" content="article">\n'
-             + (f'<meta property="og:image" content="{DOMEIN}/artikelen/{art["beelden"][0]}">\n' if art["beelden"] else "")
+             + (f'<meta property="og:image" content="{DOMEIN}/artikelen/{art["beelden"][0]}">\n' if art["beelden"]
+                else f'<meta property="og:image" content="{DOMEIN}/og-raakpunt.jpg">\n')
              + f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
     return pagina(f"{art['titel']} | Raakpunt", intro(art, 155), canoniek, inhoud, extra)
 
@@ -317,7 +323,8 @@ def bouw_overzicht(arts):
 }})();
 </script>"""
     beschrijving = "Artikelen van Daan Kamerbeek (Raakpunt) over vertrouwenswerk, sociale veiligheid, tenderschrijven en de weg naar een eigen praktijk."
-    return pagina("Artikelen | Raakpunt", beschrijving, f"{DOMEIN}/artikelen/", inhoud)
+    extra = f'<meta property="og:type" content="website">\n<meta property="og:image" content="{DOMEIN}/og-raakpunt.jpg">\n'
+    return pagina("Artikelen | Raakpunt", beschrijving, f"{DOMEIN}/artikelen/", inhoud, extra)
 
 
 def bouw_homepageblok(arts):
@@ -336,6 +343,21 @@ def bouw_homepageblok(arts):
   </div>
 </section>
 <!-- ARTIKELEN:END -->"""
+
+
+VASTE_PAGINAS = ["", "dienst-organisatieadvies.html", "dienst-vertrouwenspersoon.html",
+                 "dienst-coaching-en-training.html", "kennisbank-vertrouwenswerk.html", "artikelen/"]
+
+
+def bouw_sitemap(arts):
+    regels = ['<?xml version="1.0" encoding="UTF-8"?>',
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for pad in VASTE_PAGINAS:
+        regels.append(f"  <url><loc>{DOMEIN}/{pad}</loc></url>")
+    for a in arts:
+        regels.append(f"  <url><loc>{DOMEIN}/artikelen/{a['slug']}.html</loc><lastmod>{a['datum']}</lastmod></url>")
+    regels.append("</urlset>")
+    return "\n".join(regels) + "\n"
 
 
 def main():
@@ -362,7 +384,8 @@ def main():
     else:
         s = re.sub(r"\n  /\* ---------- ARTIKELEN ---------- \*/.*?(?=</style>)", EXTRA_CSS, s, count=1, flags=re.S)
     open(idx_pad, "w", encoding="utf-8").write(s)
-    print(f"{len(arts)} artikelen gebouwd")
+    open(os.path.join(SITE, "sitemap.xml"), "w", encoding="utf-8").write(bouw_sitemap(arts))
+    print(f"{len(arts)} artikelen gebouwd, sitemap bijgewerkt")
 
 
 if __name__ == "__main__":
