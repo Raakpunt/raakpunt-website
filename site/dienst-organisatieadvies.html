@@ -431,6 +431,27 @@
   .res-link{font-weight:600;color:var(--blue-deep);text-decoration:none;border-bottom:1px solid var(--blue);}
   .res-link:hover{border-bottom-width:2px;}
 
+  /* ---------- HULPMIDDELEN-STROOK ---------- */
+  .hulp-strook{background:var(--cream-deep);padding-block:0 56px;}
+  .hulp-groepen{display:grid;grid-template-columns:3fr 2fr;gap:28px;margin-top:-44px;position:relative;z-index:3;}
+  @media (max-width:980px){ .hulp-groepen{grid-template-columns:1fr;margin-top:-32px;} }
+  .hulp-label{font-family:var(--font-mono);font-size:12.5px;letter-spacing:0.16em;text-transform:uppercase;font-weight:500;color:var(--cream);background:var(--ink);display:inline-block;padding:7px 14px;}
+  .hulp-groep.medewerkers .hulp-label{background:var(--sage-deep);}
+  .hulp-kaarten{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(32,38,26,0.1);box-shadow:0 18px 40px rgba(22,29,19,0.14);}
+  .hulp-groep.medewerkers .hulp-kaarten{grid-template-columns:repeat(2,1fr);}
+  @media (max-width:700px){ .hulp-kaarten,.hulp-groep.medewerkers .hulp-kaarten{grid-template-columns:1fr;} }
+  .hulp-kaart{display:flex;flex-direction:column;gap:10px;background:var(--cream);padding:26px 24px 24px;text-decoration:none;border-top:4px solid var(--blue);transition:transform .15s ease, background .2s ease;}
+  .hulp-groep.medewerkers .hulp-kaart{border-top-color:var(--sage);}
+  .hulp-kaart:hover{transform:translateY(-3px);background:#fff;}
+  .hulp-titel{font-family:var(--font-display);font-weight:700;font-size:1.22rem;line-height:1.2;color:var(--ink);}
+  .hulp-tekst{font-size:14.5px;line-height:1.5;color:var(--paper-text);}
+  .hulp-pijl{margin-top:auto;padding-top:6px;font-weight:600;font-size:14px;color:var(--blue-deep);}
+  .hulp-groep.medewerkers .hulp-pijl{color:var(--sage-deep);}
+
+  .hulp-groepen.even{grid-template-columns:1fr 1fr;}
+  .hulp-groepen.even .hulp-kaarten{grid-template-columns:repeat(2,1fr);}
+  @media (max-width:980px){ .hulp-groepen.even{grid-template-columns:1fr;} }
+  @media (max-width:700px){ .hulp-groepen.even .hulp-kaarten{grid-template-columns:1fr;} }
   footer{
     background:var(--ink);
     color:#9EA891;
@@ -481,11 +502,44 @@
     <p class="lead">Organisatieadvies bij Raakpunt heeft twee kanten die elkaar voortdurend raken. De ene kant is tenderschrijven en tendermanagement, van het schrijven van een overtuigend en goed onderbouwd verhaal tot de definitieve indiening. De andere kant is interim-management en advies bij een breder verander- of verbetervraagstuk, vaak op de plek waar een organisatie tijdelijk een verbindende, kundige en onafhankelijke schakel nodig heeft. Beide vragen om dezelfde scherpte, en om iemand die snel doorgrondt wat er werkelijk speelt.</p>
     <div class="ctas">
       <a class="btn btn-primary" href="index.html#contact">Neem contact op</a>
-      <a class="btn btn-ghost" href="winnende-tendertekst-schrijven.html" style="color:var(--cream);">Hoe schrijf je een winnende tendertekst?</a>
+      <a class="btn btn-ghost" href="kennisbank-aanbestedingsrecht.html" style="color:var(--cream);">Kennisbank aanbestedingsrecht</a>
     </div>
-    <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:14.5px;font-weight:600;">
-      <a href="moet-ik-inschrijven.html" style="color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.55);padding-bottom:2px;">Moet ik inschrijven? Doe de check →</a>
-      <a href="kennisbank-aanbestedingsrecht.html" style="color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.55);padding-bottom:2px;">Kennisbank aanbestedingsrecht →</a>
+  </div>
+</section>
+
+<section class="hulp-strook" id="hulpmiddelen" aria-label="Hulpmiddelen">
+  <div class="wrap">
+    <div class="hulp-groepen even">
+      <div class="hulp-groep">
+        <div class="hulp-label">Voordat je inschrijft</div>
+        <div class="hulp-kaarten">
+          <a class="hulp-kaart" href="moet-ik-inschrijven.html">
+            <span class="hulp-titel">Moet ik op deze aanbesteding inschrijven?</span>
+            <span class="hulp-tekst">Acht korte vragen en direct een indicatie. Je antwoorden worden nergens opgeslagen.</span>
+            <span class="hulp-pijl">Doe de check →</span>
+          </a>
+          <a class="hulp-kaart" href="kennisbank-aanbestedingsrecht.html">
+            <span class="hulp-titel">Kennisbank aanbestedingsrecht</span>
+            <span class="hulp-tekst">Drempels, procedures, eisen en bezwaar, met de officiële bron.</span>
+            <span class="hulp-pijl">Naar de kennisbank →</span>
+          </a>
+        </div>
+      </div>
+      <div class="hulp-groep medewerkers">
+        <div class="hulp-label">Tijdens het schrijven</div>
+        <div class="hulp-kaarten">
+          <a class="hulp-kaart" href="winnende-tendertekst-schrijven.html">
+            <span class="hulp-titel">Hoe schrijf je een winnende tendertekst?</span>
+            <span class="hulp-tekst">De opbouw van een sterk antwoord, bewijs dat overtuigt en valkuilen die punten kosten.</span>
+            <span class="hulp-pijl">Lees meer →</span>
+          </a>
+          <a class="hulp-kaart" href="#resultaat">
+            <span class="hulp-titel">Een recent gewonnen tender</span>
+            <span class="hulp-tekst">Wat de beoordelingscommissie waardeerde, en wat ik meeneem naar jouw inschrijving.</span>
+            <span class="hulp-pijl">Bekijk het resultaat →</span>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
