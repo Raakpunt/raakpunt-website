@@ -369,6 +369,18 @@
   .voorwie-item p{margin:0;color:var(--paper-text);font-size:15px;max-width:44ch;}
 
   /* ---------- CTA BAND (dienst pages, closing) ---------- */
+  /* Veelgestelde vragen */
+  .faq-wrap{max-width:860px;}
+  .faq details{border-bottom:1px solid rgba(32,38,26,0.14);}
+  .faq details:first-child{border-top:1px solid rgba(32,38,26,0.14);}
+  .faq summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;position:relative;font-family:var(--font-display);font-size:20px;line-height:1.35;color:var(--ink);}
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{content:"+";position:absolute;right:4px;top:16px;font-family:var(--font-body);font-size:24px;color:var(--amber-deep);}
+  .faq details[open] summary::after{content:"\2212";}
+  .faq details p{margin:0 0 22px;max-width:66ch;font-size:16px;line-height:1.7;color:var(--paper-text);}
+  .faq-slot{margin:26px 0 0;font-size:16px;color:var(--paper-text);}
+  .faq-slot a{color:var(--amber-deep);font-weight:600;}
+  @media (max-width:640px){ .faq summary{font-size:18px;} }
   .cta-band{background:var(--ink);color:var(--cream);text-align:center;}
   .cta-band h2{color:var(--cream);font-size:clamp(1.8rem,3.4vw,2.5rem);}
   .cta-band p{max-width:52ch;margin:18px auto 0;color:#DCE3D1;font-size:17px;}
@@ -440,6 +452,7 @@
   .footer-links a{text-decoration:none;opacity:0.85;}
   .footer-links a:hover{opacity:1;}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "We hebben al een interne vertrouwenspersoon. Heeft een externe dan nog zin?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, als aanvulling. Een medewerker stapt niet altijd naar een collega, zeker niet als het gedrag dichtbij speelt. Met beide kunnen medewerkers zelf kiezen bij wie ze zich het veiligst voelen."}}, {"@type": "Question", "name": "Hoe bereiken medewerkers je?", "acceptedAnswer": {"@type": "Answer", "text": "Rechtstreeks, via telefoon of mail, zonder tussenkomst van een leidinggevende of HR. Bij de start zorgen we samen dat iedereen weet wie ik ben en hoe ze me bereiken."}}, {"@type": "Question", "name": "Wat hoort de organisatie van wat een medewerker vertelt?", "acceptedAnswer": {"@type": "Answer", "text": "Niets dat naar een melder te herleiden is, tenzij die daar zelf toestemming voor geeft. Je ontvangt wel een jaarrapportage op hoofdlijnen, met wat ik signaleer en mijn advies. Alleen in uitzonderlijke situaties, zoals acuut gevaar, kan de geheimhouding wijken."}}, {"@type": "Question", "name": "Onderzoek je ook klachten?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. Ik onderzoek niet, bemiddel niet en oordeel niet over schuld; zo blijf ik onafhankelijk. Wil een melder een formele klacht indienen, dan help ik daarbij en wijs ik de weg naar de klachtencommissie of een andere passende route."}}, {"@type": "Question", "name": "Hoe lang loopt een aanstelling?", "acceptedAnswer": {"@type": "Answer", "text": "Je stelt me aan voor een jaar. Ruim voor het einde evalueren we samen hoe het gaat en of je wilt verlengen."}}, {"@type": "Question", "name": "Hoe is de vergoeding opgebouwd?", "acceptedAnswer": {"@type": "Answer", "text": "Een vaste jaarvergoeding voor de aanstelling, de bekendheid en de rapportage, plus uren voor de begeleiding van een melder als dat nodig is."}}]}</script>
 </head>
 <body>
 <header>
@@ -600,6 +613,24 @@
       <p>Een laagdrempelig, onafhankelijk aanspreekpunt, met vertrouwelijkheid als uitgangspunt.</p>
     </div>
     </div>
+  </div>
+</section>
+
+<section class="light-section" id="vragen">
+  <div class="wrap faq-wrap">
+    <div class="section-head">
+      <div class="eyebrow">Veelgestelde vragen</div>
+      <h2>Vragen over de externe vertrouwenspersoon</h2>
+    </div>
+    <div class="faq">
+      <details><summary>We hebben al een interne vertrouwenspersoon. Heeft een externe dan nog zin?</summary><p>Ja, als aanvulling. Een medewerker stapt niet altijd naar een collega, zeker niet als het gedrag dichtbij speelt. Met beide kunnen medewerkers zelf kiezen bij wie ze zich het veiligst voelen.</p></details>
+      <details><summary>Hoe bereiken medewerkers je?</summary><p>Rechtstreeks, via telefoon of mail, zonder tussenkomst van een leidinggevende of HR. Bij de start zorgen we samen dat iedereen weet wie ik ben en hoe ze me bereiken.</p></details>
+      <details><summary>Wat hoort de organisatie van wat een medewerker vertelt?</summary><p>Niets dat naar een melder te herleiden is, tenzij die daar zelf toestemming voor geeft. Je ontvangt wel een jaarrapportage op hoofdlijnen, met wat ik signaleer en mijn advies. Alleen in uitzonderlijke situaties, zoals acuut gevaar, kan de geheimhouding wijken.</p></details>
+      <details><summary>Onderzoek je ook klachten?</summary><p>Nee. Ik onderzoek niet, bemiddel niet en oordeel niet over schuld; zo blijf ik onafhankelijk. Wil een melder een formele klacht indienen, dan help ik daarbij en wijs ik de weg naar de klachtencommissie of een andere passende route.</p></details>
+      <details><summary>Hoe lang loopt een aanstelling?</summary><p>Je stelt me aan voor een jaar. Ruim voor het einde evalueren we samen hoe het gaat en of je wilt verlengen.</p></details>
+      <details><summary>Hoe is de vergoeding opgebouwd?</summary><p>Een vaste jaarvergoeding voor de aanstelling, de bekendheid en de rapportage, plus uren voor de begeleiding van een melder als dat nodig is.</p></details>
+    </div>
+    <p class="faq-slot">Meer weten over de rol? Lees <a href="wat-doet-een-extern-vertrouwenspersoon.html">wat een extern vertrouwenspersoon doet</a> en <a href="vertrouwenspersoon-verplicht.html">of een vertrouwenspersoon verplicht is</a>.</p>
   </div>
 </section>
 
