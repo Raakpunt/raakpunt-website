@@ -615,7 +615,7 @@
           <span>Out of the box denken en doortastend handelen zodra de koers helder is</span>
           <span>Opbouwend kritisch, eerlijk en direct</span>
         </div>
-        <a class="btn btn-dark" href="CV_Daan_Kamerbeek_2026.pdf" download="CV_Daan_Kamerbeek_2026.pdf">Download CV</a>
+        <a class="btn btn-dark" data-goatcounter-click="download-cv" href="CV_Daan_Kamerbeek_2026.pdf" download="CV_Daan_Kamerbeek_2026.pdf">Download CV</a>
       </div>
     </div>
   </div>
@@ -677,7 +677,7 @@
       <div class="contact-info">
         <div class="contact-item">
           <div class="eyebrow">E-mail</div>
-          <div class="val"><a href="mailto:daan@raakpunt.com">daan@raakpunt.com</a></div>
+          <div class="val"><a data-goatcounter-click="mail-klik" href="mailto:daan@raakpunt.com">daan@raakpunt.com</a></div>
         </div>
         <div class="contact-item">
           <div class="eyebrow">Beschikbaarheid</div>
@@ -685,7 +685,7 @@
         </div>
         <div class="contact-item">
           <div class="eyebrow">LinkedIn</div>
-          <div class="val"><a href="https://www.linkedin.com/in/daankamerbeek" target="_blank" rel="noopener">linkedin.com/in/daankamerbeek</a></div>
+          <div class="val"><a data-goatcounter-click="linkedin-klik" href="https://www.linkedin.com/in/daankamerbeek" target="_blank" rel="noopener">linkedin.com/in/daankamerbeek</a></div>
         </div>
         <div class="contact-item">
           <div class="eyebrow">KvK</div>
@@ -751,13 +751,14 @@
       <a href="artikelen/">Artikelen</a>
       <a href="index.html#contact">Contact</a>
       <a href="Raakpunt_Algemene_Voorwaarden_v1_2.pdf" download="Raakpunt_Algemene_Voorwaarden_v1_2.pdf">Algemene Voorwaarden</a>
-      <a href="Raakpunt_Privacyverklaring_v1_1.pdf" download="Raakpunt_Privacyverklaring_v1_1.pdf">Privacy</a>
+      <a href="Raakpunt_Privacyverklaring_v1_2.pdf" download="Raakpunt_Privacyverklaring_v1_2.pdf">Privacy</a>
     </div>
   </div>
 </footer>
 
 <script>
 (function(){
+  function gc(p,t){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,title:t||p,event:true});}catch(e){}}
   var form = document.getElementById('contactForm');
   if (!form) return;
   form.style.position = 'relative';
@@ -783,11 +784,13 @@
     e.preventDefault();
     if (!v('voornaam') || !v('achternaam') || !v('email') || !v('bericht')) { meld('Vul je naam, e-mailadres en bericht in.', true); return; }
     if (form.elements['email'].validity && !form.elements['email'].validity.valid) { meld('Dit e-mailadres lijkt niet te kloppen.', true); return; }
+    var dienstNu = v('dienst');
     knop.disabled = true; meld('Bezig met versturen…', false);
     fetch(form.getAttribute('action'), { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
       .then(function(r){ return r.json().catch(function(){ return { ok: false }; }).then(function(d){ return { status: r.status, d: d }; }); })
       .then(function(res){
         if (res.d && res.d.ok){
+          gc('contact-verstuurd' + (dienstNu ? '-' + dienstNu.toLowerCase().replace(/[^a-z]+/g,'-').replace(/-+$/,'') : ''), 'Contactformulier verstuurd' + (dienstNu ? ': ' + dienstNu : ''));
           form.classList.add('klaar'); form.innerHTML = '<div class="form-bedankt"><h3>Dank je wel</h3><p></p></div>';
           form.querySelector('.form-bedankt p').textContent = res.d.melding || 'Je bericht is verstuurd. Ik reageer binnen één werkdag.';
           return;
@@ -829,5 +832,7 @@
   if (uit && !txt.value) txt.value = 'Ik deed de check "Moet ik op deze aanbesteding inschrijven?". Mijn uitkomst: ' + uit + '.\n\n';
 })();
 </script>
+<!-- Bezoekers tellen zonder cookies of persoonsgegevens (GoatCounter) -->
+<script data-goatcounter="https://raakpunt.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
