@@ -627,7 +627,7 @@
     <h2>Twijfel je nog?</h2>
     <p>Een eerste gesprek is vrijblijvend. Stuur een bericht of mail direct, ik reageer binnen één werkdag.</p>
     <div class="ctas">
-      <a class="btn btn-primary" href="index.html#contact">Neem contact op</a>
+      <a class="btn btn-primary" href="index.html?onderwerp=tender#contact">Neem contact op</a>
     </div>
   </div>
 </section>
@@ -734,7 +734,7 @@
         (nv !== 'goed' ? '<p class="tu-links">'+adv.l.map(function(l){ return '<a href="'+esc(l[1])+'">'+esc(l[0])+'</a>'; }).join('')+'</p>' : '')+'</li>';
     });
     h += '</ul>';
-    h += '<div class="uitslag-cta"><p>'+(key==='kansrijk' ? 'Wil je dat iemand meekijkt of meeschrijft?' : 'Wil je er samen naar kijken?')+'</p><a class="btn btn-primary" href="index.html#contact">Neem contact op</a></div>';
+    h += '<div class="uitslag-cta"><p>'+(key==='kansrijk' ? 'Wil je dat iemand meekijkt of meeschrijft?' : 'Wil je er samen naar kijken?')+'</p><a class="btn btn-primary" href="index.html?onderwerp=tender&amp;uitkomst='+key+'#contact">Neem contact op</a></div>';
     uitEl.innerHTML = h;
     if (!toon.gezien && window.matchMedia('(max-width: 900px)').matches) uitEl.scrollIntoView({behavior:'smooth', block:'start'});
     toon.gezien = true;

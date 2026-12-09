@@ -723,12 +723,12 @@
         <label for="f-dienst">Ik ben geïnteresseerd in</label>
         <select id="f-dienst" name="dienst">
           <option value="">Selecteer een dienst</option>
-          <option>Tenderschrijf en -management</option>
-          <option>Interim Management</option>
-          <option>Bedrijfsadvies</option>
-          <option>Extern Vertrouwenspersoon</option>
-          <option>Coaching &amp; Training</option>
-          <option>Meer informatie / kennismaking</option>
+          <option data-k="tender">Tenderschrijf en -management</option>
+          <option data-k="interim">Interim-management</option>
+          <option data-k="advies">Bedrijfsadvies</option>
+          <option data-k="vp">Extern vertrouwenspersoon</option>
+          <option data-k="coaching">Coaching &amp; training</option>
+          <option data-k="info">Meer informatie / kennismaking</option>
         </select>
       </div>
       <div class="form-group">
@@ -807,6 +807,26 @@
   function close(){l.classList.remove('open');t.classList.remove('open');t.setAttribute('aria-expanded','false');}
   t.addEventListener('click',function(){var o=l.classList.toggle('open');t.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false');});
   l.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
+})();
+</script>
+<script>
+/* Contactformulier vooraf invullen vanuit de pagina waar de bezoeker vandaan komt (?onderwerp=...) */
+(function(){
+  var q = new URLSearchParams(location.search), k = q.get('onderwerp');
+  if (!k) return;
+  var sel = document.getElementById('f-dienst'), txt = document.getElementById('f-bericht');
+  if (!sel || !txt) return;
+  var hint = {
+    tender: 'Om welke aanbesteding gaat het, en wanneer is de sluitingsdatum?',
+    organisatieadvies: 'Gaat het om een aanbesteding, een interimopdracht of een adviesvraag? Vertel kort wat er speelt.',
+    vp: 'Vertel kort over je organisatie: hoeveel medewerkers, en is er al een vertrouwenspersoon?',
+    coaching: 'Voor wie is het bedoeld (team, leidinggevenden of één persoon) en wat wil je bereiken?'
+  };
+  var opt = sel.querySelector('option[data-k="'+k+'"]');
+  if (opt) sel.value = opt.value;
+  if (hint[k]) txt.placeholder = hint[k];
+  var uit = {kansrijk:'kansrijk', twijfel:'twijfel', niet:'niet verstandig', ko:'eerst een knock-outeis oplossen'}[q.get('uitkomst')];
+  if (uit && !txt.value) txt.value = 'Ik deed de check "Moet ik op deze aanbesteding inschrijven?". Mijn uitkomst: ' + uit + '.\n\n';
 })();
 </script>
 </body>
