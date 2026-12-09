@@ -6,3 +6,6 @@ Redirect 301 /Raakpunt_Privacyverklaring_v1_1.pdf https://www.raakpunt.com/Raakp
 Redirect 301 /Kamerbeek_Algemene_Voorwaarden_v1.pdf https://www.raakpunt.com/Raakpunt_Algemene_Voorwaarden_v1_2.pdf
 Redirect 301 /Raakpunt_Algemene_Voorwaarden_v1_1.pdf https://www.raakpunt.com/Raakpunt_Algemene_Voorwaarden_v1_2.pdf
 </IfModule>
+
+# Eigen foutpagina bij een onbekende link.
+ErrorDocument 404 /404.html
