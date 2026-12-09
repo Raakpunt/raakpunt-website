@@ -369,6 +369,18 @@
   .voorwie-item p{margin:0;color:var(--paper-text);font-size:15px;max-width:44ch;}
 
   /* ---------- CTA BAND (dienst pages, closing) ---------- */
+  /* Veelgestelde vragen */
+  .faq-wrap{max-width:860px;}
+  .faq details{border-bottom:1px solid rgba(32,38,26,0.14);}
+  .faq details:first-child{border-top:1px solid rgba(32,38,26,0.14);}
+  .faq summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;position:relative;font-family:var(--font-display);font-size:20px;line-height:1.35;color:var(--ink);}
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{content:"+";position:absolute;right:4px;top:16px;font-family:var(--font-body);font-size:24px;color:var(--blue-deep);}
+  .faq details[open] summary::after{content:"\2212";}
+  .faq details p{margin:0 0 22px;max-width:66ch;font-size:16px;line-height:1.7;color:var(--paper-text);}
+  .faq-slot{margin:26px 0 0;font-size:16px;color:var(--paper-text);}
+  .faq-slot a{color:var(--blue-deep);font-weight:600;}
+  @media (max-width:640px){ .faq summary{font-size:18px;} }
   .cta-band{background:var(--ink);color:var(--cream);text-align:center;}
   .cta-band h2{color:var(--cream);font-size:clamp(1.8rem,3.4vw,2.5rem);}
   .cta-band p{max-width:52ch;margin:18px auto 0;color:#DCE3D1;font-size:17px;}
@@ -471,6 +483,7 @@
   .citaat p::after{content:"\201D";color:var(--blue-deep);}
   @media (max-width:1000px){ .citaten{grid-template-columns:1fr;} .citaat{padding:26px 24px;} .citaat p{font-size:18px;} }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wanneer schakel ik je het beste in bij een aanbesteding?", "acceptedAnswer": {"@type": "Answer", "text": "Zo vroeg mogelijk, het liefst kort na publicatie. Dan is er tijd voor een eerlijke go/no-go, voor vragen in de Nota van Inlichtingen en voor gesprekken met je kennisexperts. Heb je al een concept liggen, dan review ik dat ook later in het traject nog op winkans en compliance."}}, {"@type": "Question", "name": "Wat vraagt een tendertraject van mijn organisatie?", "acceptedAnswer": {"@type": "Answer", "text": "Vooral tijd van de mensen die de inhoud kennen. Ik spreek je experts, schrijf op basis daarvan de teksten en leg je de versies voor. De prijs in de inschrijving stelt je directie zelf vast; ik bewaak de planning daarvan."}}]}</script>
 </head>
 <body>
 <header>
@@ -672,6 +685,20 @@
       <p>Als adviseur of interim manager bij fusies, reorganisaties en verbetertrajecten.</p>
     </div>
     </div>
+  </div>
+</section>
+
+<section class="light-section" id="vragen">
+  <div class="wrap faq-wrap">
+    <div class="section-head">
+      <div class="eyebrow">Veelgestelde vragen</div>
+      <h2>Vragen over tenderschrijf en -management</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Wanneer schakel ik je het beste in bij een aanbesteding?</summary><p>Zo vroeg mogelijk, het liefst kort na publicatie. Dan is er tijd voor een eerlijke go/no-go, voor vragen in de Nota van Inlichtingen en voor gesprekken met je kennisexperts. Heb je al een concept liggen, dan review ik dat ook later in het traject nog op winkans en compliance.</p></details>
+      <details><summary>Wat vraagt een tendertraject van mijn organisatie?</summary><p>Vooral tijd van de mensen die de inhoud kennen. Ik spreek je experts, schrijf op basis daarvan de teksten en leg je de versies voor. De prijs in de inschrijving stelt je directie zelf vast; ik bewaak de planning daarvan.</p></details>
+    </div>
+    <p class="faq-slot">Twijfel je of een aanbesteding de moeite waard is? <a href="moet-ik-inschrijven.html">Doe de check</a> of lees verder in de <a href="kennisbank-aanbestedingsrecht.html">kennisbank aanbestedingsrecht</a>.</p>
   </div>
 </section>
 
