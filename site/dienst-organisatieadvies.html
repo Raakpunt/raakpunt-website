@@ -463,6 +463,13 @@
   .footer-links{display:flex;gap:22px;flex-wrap:wrap;}
   .footer-links a{text-decoration:none;opacity:0.85;}
   .footer-links a:hover{opacity:1;}
+  /* Citaten van collega's */
+  .citaten{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start;}
+  .citaat{margin:0;background:var(--cream-deep);border-left:3px solid var(--blue);padding:30px 30px;}
+  .citaat p{margin:0;font-family:var(--font-display);font-size:18px;line-height:1.55;color:var(--ink);}
+  .citaat p::before{content:"\201C";color:var(--blue-deep);}
+  .citaat p::after{content:"\201D";color:var(--blue-deep);}
+  @media (max-width:1000px){ .citaten{grid-template-columns:1fr;} .citaat{padding:26px 24px;} .citaat p{font-size:18px;} }
 </style>
 </head>
 <body>
@@ -622,6 +629,20 @@
       <div class="res-les-kop">Wat ik meeneem naar jouw inschrijving</div>
       <p>De laatste punten lagen bij onze praktijkcasus. Die liet een mooi resultaat zien, maar de commissie miste wat de medewerkers van de klant zelf hadden gezien en gedaan. Een beoordelaar wil geloven dat jouw mensen het kunnen, en dat vertrouwen ontstaat bij hun handelen. Daarom vraag ik bij elk praktijkvoorbeeld door: wie zag wat, wat deed diegene en waarom?</p>
       <a class="res-link" href="artikelen/eerste-winst.html">Lees het hele verhaal →</a>
+    </div>
+  </div>
+</section>
+
+<section class="light-section" id="collegas">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Samenwerken</div>
+      <h2>Hoe collega's mij hebben ervaren</h2>
+    </div>
+    <div class="citaten">
+      <blockquote class="citaat"><p>Daan brengt professionaliteit, integriteit en helderheid. Wat mij het meest opviel, is zijn vooruitstrevende blik in combinatie met een praktische, to-the-point aanpak. Tegelijk verliest hij de mensen om hem heen nooit uit het oog.</p></blockquote>
+      <blockquote class="citaat"><p>We werkten hard om dingen voor elkaar te krijgen, hadden daarbij veel plezier en boekten snel resultaat. Daan is een betrouwbare en benaderbare professional met sterke analytische vaardigheden en een creatieve blik. Hij luistert goed en helpt anderen verder met doordachte vragen.</p></blockquote>
+      <blockquote class="citaat"><p>Daan is enthousiast, empathisch, behulpzaam, intelligent en hands-on. Hij denkt buiten de gebaande paden en komt met creatieve ideeën. En naast al die mooie eigenschappen is hij ook nog eens superleuk!</p></blockquote>
     </div>
   </div>
 </section>
