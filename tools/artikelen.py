@@ -192,6 +192,8 @@ def pagina(titel, beschrijving, canoniek, inhoud, extra_head=""):
 
 {voet}
 {nav_script}
+<!-- Bezoekers tellen zonder cookies of persoonsgegevens (GoatCounter) -->
+<script data-goatcounter="https://raakpunt.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 """

@@ -710,6 +710,7 @@
     return a;
   }
   function niveau(s){ return s >= 4 ? 'goed' : s >= 2 ? 'matig' : 'zwak'; }
+  function gc(p,t){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,title:t||p,event:true});}catch(e){}}
   function toon(){
     var a = lees(), n = Object.keys(a).length;
     var rest = D.vragen.length - n;
@@ -725,6 +726,7 @@
     D.vragen.forEach(function(v){ totaal += a[v.id]; per[v.t] += a[v.id]; });
     var ko = D.vragen.some(function(v){ return v.ko && a[v.id] === 0; });
     var key = ko ? 'ko' : totaal >= 12 ? 'kansrijk' : totaal >= 7 ? 'twijfel' : 'niet';
+    if (!window.gcCheckGeteld){ window.gcCheckGeteld = true; gc('check-uitkomst-'+key, 'Check ingevuld: '+key); }
     var U = D.uitkomst[key];
     var h = '<div class="uitslag-kop u-'+key+'"><div class="eyebrow">Je uitkomst</div><h3>'+esc(U.titel)+'</h3><p>'+esc(U.tekst)+'</p></div>';
     h += '<ul class="thema-uitslag">';
@@ -768,5 +770,7 @@
   l.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
 })();
 </script>
+<!-- Bezoekers tellen zonder cookies of persoonsgegevens (GoatCounter) -->
+<script data-goatcounter="https://raakpunt.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
