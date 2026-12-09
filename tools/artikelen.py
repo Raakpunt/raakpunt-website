@@ -351,7 +351,8 @@ VASTE_PAGINAS = ["", "dienst-organisatieadvies.html", "dienst-vertrouwenspersoon
                  "dienst-coaching-en-training.html", "kennisbank-vertrouwenswerk.html",
                  "wat-doet-een-extern-vertrouwenspersoon.html",
                  "winnende-tendertekst-schrijven.html", "kennisbank-aanbestedingsrecht.html",
-                 "moet-ik-inschrijven.html", "artikelen/"]
+                 "moet-ik-inschrijven.html", "vertrouwenspersoon-verplicht.html",
+                 "artikelen/"]
 
 
 def bouw_sitemap(arts):
