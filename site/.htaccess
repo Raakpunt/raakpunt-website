@@ -1,3 +1,10 @@
+# raakpunt.com zonder www stuurt door naar www.raakpunt.com, zodat Google alles bij één adres telt.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^raakpunt\.com$ [NC]
+RewriteRule ^(.*)$ https://www.raakpunt.com/$1 [R=301,L]
+</IfModule>
+
 # Oude documenten verwijzen door naar de nieuwste versie.
 # De oude versies staan in het eigen archief van Raakpunt (map _DEFINITIEF).
 <IfModule mod_alias.c>
