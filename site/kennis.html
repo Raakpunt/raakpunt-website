@@ -510,6 +510,12 @@
   @media (max-width:900px){ .situatie-grid{grid-template-columns:1fr;} }
   @media (max-width:640px){ .tijdlijn li{grid-template-columns:1fr;gap:2px;} .faq summary{font-size:18px;} }
   /* Kennisoverzicht */
+  .kennis-waarom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:0 0 72px;padding-bottom:40px;border-bottom:1px solid rgba(32,38,26,0.15);}
+  .kennis-waarom div{border-top:3px solid var(--sage);padding-top:16px;}
+  .kennis-waarom h3{margin:0 0 8px;font-family:var(--font-display);font-size:21px;line-height:1.3;color:var(--ink);}
+  .kennis-waarom p{margin:0;font-size:15.5px;line-height:1.6;color:var(--paper-text);}
+  .kennis-waarom a{color:var(--sage-deep);font-weight:600;}
+  @media (max-width:800px){ .kennis-waarom{grid-template-columns:1fr;gap:22px;margin-bottom:56px;} }
   .kennis-groep + .kennis-groep{margin-top:72px;}
   .kennis-groep-kop{display:flex;align-items:baseline;gap:16px;margin-bottom:22px;}
   .kennis-groep-kop h2{margin:0;}
@@ -564,7 +570,7 @@
   <div class="wrap dienst-hero-inner">
     <div class="num"><span class="rule"></span>KENNIS · AANBESTEDEN EN VERTROUWENSWERK</div>
     <h1>Kennis die je direct kunt gebruiken</h1>
-    <p class="lead">Checks, uitleg en kennisbanken over aanbesteden en vertrouwenswerk. Vrij te gebruiken, zonder inlog, en waar het om wet- en regelgeving gaat per onderwerp gecontroleerd tegen de officiële bron.</p>
+    <p class="lead">Checks, uitleg en kennisbanken over aanbesteden en vertrouwenswerk, vertaald naar wat het voor jou betekent. Waar het om wet- en regelgeving gaat, staat per onderwerp de officiële bron erbij, met de datum waarop die is gecontroleerd.</p>
     <div class="ctas">
       <a class="btn btn-primary" href="kennis.html#aanbesteden">Aanbesteden</a>
       <a class="btn btn-ghost" href="kennis.html#vertrouwenswerk" style="color:var(--cream);">Vertrouwenswerk</a>
@@ -574,6 +580,20 @@
 
 <section class="light-section" id="overzicht">
   <div class="wrap">
+    <div class="kennis-waarom" aria-label="Wat je hier vindt">
+      <div>
+        <h3>Gecontroleerd en gedateerd</h3>
+        <p>Bij elk onderwerp in de kennisbanken zie je de officiële bron en wanneer die is gecontroleerd. Zo weet je hoe actueel een antwoord is.</p>
+      </div>
+      <div>
+        <h3>Wet en praktijk apart</h3>
+        <p>Je ziet steeds wat uit de wet volgt en wat praktijkadvies is. Een zoekmachine of chatbot haalt die twee makkelijk door elkaar.</p>
+      </div>
+      <div>
+        <h3>Een mens achter de tekst</h3>
+        <p>Past het antwoord niet precies op jouw situatie? Stel je vraag dan rechtstreeks aan mij. <a data-goatcounter-click="kennismaking-plannen-kennis-waarom" href="https://bookings.cloud.microsoft/bookwithme/user/948a0fbf51d94b419a5db0539b9b426a@raakpunt.com/meetingtype/SVRwCe7HMUGxuT6WGxi68g2?anonymous&amp;ismsaljsauthenabled" target="_blank" rel="noopener">Plan een kennismaking →</a></p>
+      </div>
+    </div>
     <div class="kennis-groep blue" id="aanbesteden">
       <div class="section-head">
         <div class="eyebrow">Voor inschrijvers</div>
