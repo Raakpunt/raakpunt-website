@@ -294,6 +294,16 @@
   .photo-caption{font-family:var(--font-mono);font-size:11.5px;letter-spacing:0.08em;color:var(--sage-deep);margin-top:12px;text-transform:uppercase;}
 
   .over-daan-text p{max-width:62ch;color:var(--paper-text);margin:0 0 20px;}
+  .over-daan-text .nodig-intro{font-weight:600;color:var(--ink);margin:30px 0 14px;}
+  .nodig-lijst{list-style:none;margin:0 0 30px;padding:0;max-width:62ch;display:grid;gap:2px;}
+  .nodig-lijst li{background:var(--cream);padding:18px 22px;border-left:3px solid var(--blue);color:var(--paper-text);font-size:15.5px;line-height:1.6;}
+  .nodig-lijst li strong{color:var(--ink);}
+  .nodig-lijst li a{display:block;margin-top:8px;font-size:14px;font-weight:600;text-decoration:none;color:var(--blue-deep);}
+  .nodig-lijst li a:hover{text-decoration:underline;}
+  .nodig-lijst li.amber{border-left-color:var(--amber);}
+  .nodig-lijst li.amber a{color:var(--amber-deep);}
+  .nodig-lijst li.sage{border-left-color:var(--sage);}
+  .nodig-lijst li.sage a{color:var(--sage-deep);}
   .pull-quote{
     font-family:var(--font-display);
     font-style:italic;
@@ -305,6 +315,18 @@
     line-height:1.4;
   }
   .tagcloud{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 30px;}
+  /* Loopbaan, uitklapbaar */
+  .loopbaan{max-width:62ch;margin:4px 0 30px;border-top:1px solid rgba(32,38,26,0.18);border-bottom:1px solid rgba(32,38,26,0.18);}
+  .loopbaan summary{cursor:pointer;list-style:none;position:relative;padding:18px 40px 18px 0;font-family:var(--font-display);font-size:21px;color:var(--ink);}
+  .loopbaan summary::-webkit-details-marker{display:none;}
+  .loopbaan summary::after{content:"+";position:absolute;right:4px;top:14px;font-family:var(--font-body);font-size:24px;color:var(--sage-deep);}
+  .loopbaan[open] summary::after{content:"\2212";}
+  .loopbaan summary span{display:block;margin-top:2px;font-family:var(--font-body);font-size:14.5px;color:var(--paper-text);}
+  .loopbaan-inhoud{padding:2px 0 26px;}
+  .loopbaan-inhoud p{margin:0 0 16px;}
+  .loopbaan-jaren{list-style:none;margin:22px 0 0;padding:18px 0 0;border-top:1px dashed rgba(32,38,26,0.22);display:grid;gap:8px;}
+  .loopbaan-jaren li{display:grid;grid-template-columns:64px 1fr;gap:12px;font-size:15px;color:var(--paper-text);}
+  .loopbaan-jaren b{font-family:var(--font-mono);font-weight:500;color:var(--sage-deep);}
   .tagcloud span{
     font-family:var(--font-mono);
     font-size:12.5px;
@@ -405,6 +427,16 @@
   }
   .btn-submit:hover{background:var(--sage-deep);}
   .form-note{font-size:12px;color:var(--paper-text);opacity:0.8;margin-top:12px;text-align:center;}
+  .form-status{margin:14px 0 0;font-size:14.5px;color:var(--ink-text);}
+  .form-status:empty{display:none;}
+  .form-status.fout{color:#8A2E1E;}
+  .form-status a{color:var(--sage-deep);}
+  .btn-submit[disabled]{opacity:.6;cursor:wait;}
+  .contact-form .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;}
+  .contact-form.klaar{align-self:start;}
+  .form-bedankt{padding:12px 0;}
+  .form-bedankt h3{font-family:var(--font-display);font-size:1.4rem;color:var(--ink);margin:0 0 10px;}
+  .form-bedankt p{margin:0;color:var(--paper-text);}
 
   footer{
     background:var(--ink);
@@ -545,7 +577,7 @@
       <a href="./">Artikelen</a>
       <a href="../index.html#contact">Contact</a>
       <a href="../Raakpunt_Algemene_Voorwaarden_v1_2.pdf" download="Raakpunt_Algemene_Voorwaarden_v1_2.pdf">Algemene Voorwaarden</a>
-      <a href="../Raakpunt_Privacyverklaring_v1_2.pdf" download="Raakpunt_Privacyverklaring_v1_2.pdf">Privacy</a>
+      <a href="../Raakpunt_Privacyverklaring_v1_3.pdf" download="Raakpunt_Privacyverklaring_v1_3.pdf">Privacy</a>
     </div>
   </div>
 </footer>
@@ -560,5 +592,6 @@
 </script>
 <!-- Bezoekers tellen zonder cookies of persoonsgegevens (GoatCounter) -->
 <script data-goatcounter="https://raakpunt.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../whatsapp-knop.js" defer></script>
 </body>
 </html>
