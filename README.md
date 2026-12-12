@@ -23,11 +23,13 @@ Op `main` komt niets rechtstreeks; die tak kan alleen via een pull request veran
 - Nooit VP-dossiers, casussen of namen van melders in deze repository. Deze repository is openbaar.
 - Op de server staat `.ftp-deploy-sync-state.json`. Dat bestand niet verwijderen; de upload houdt daarmee bij wat er al staat.
 
-## Kennisbank vertrouwenswerk
+## Kennisbanken
 
-- `site/kennisbank-vertrouwenswerk.html` staat op https://www.raakpunt.com/kennisbank-vertrouwenswerk.html. Ingangen: een knop in het vlak extern vertrouwenspersoon op de homepage en een knop bovenaan de dienstpagina extern vertrouwenspersoon. De pagina staat bewust niet in het hoofdmenu.
-- Het bestand wordt gemaakt en bijgehouden in het project "Ik als vertrouwenspersoon". Pas de inhoud hier niet aan: bij een update wordt het in zijn geheel vervangen onder dezelfde naam.
-- Bijwerken: na een mail "ACTIE WEBSITE" het nieuwe bestand ongewijzigd over het oude zetten, als pull request met de boodschap "Kennisbank vertrouwenswerk bijgewerkt <datum>".
+- `site/kennisbank-vertrouwenswerk.html` en `site/kennisbank-aanbestedingsrecht.html` staan op raakpunt.com. Ze zijn te vinden via "Kennis" in het menu (`site/kennis.html`), via de dienstpagina's en via de homepage.
+- De kennisbank vertrouwenswerk wordt gemaakt en bijgehouden in het project "Ik als vertrouwenspersoon". Pas de inhoud hier niet aan: bij een update wordt het bestand in zijn geheel vervangen onder dezelfde naam.
+- Na elke vervanging draai je `python3 tools/kennisbank.py`. Dat zet de site-laag er weer op: titel en deelgegevens, de navigatie met "Kennis", de strook "Wat je hier vindt" en GoatCounter. Daarnaast zet het alle onderwerpen en vragen als gewone HTML in de pagina, zodat zoekmachines en AI-zoekdiensten die geen JavaScript uitvoeren de hele kennisbank kunnen lezen. Het script is veilig om vaker te draaien.
+- `python3 tools/kennisbank.py --check` controleert alleen; het stopt met een foutmelding als een kennisbank niet is bijgewerkt.
+- Bijwerken: na een mail "ACTIE WEBSITE" het nieuwe bestand over het oude zetten, `python3 tools/kennisbank.py` draaien en beide samen als pull request indienen met de boodschap "Kennisbank vertrouwenswerk bijgewerkt <datum>".
 
 ## Toegang
 
