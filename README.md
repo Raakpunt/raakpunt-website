@@ -20,6 +20,7 @@ Op `main` komt niets rechtstreeks; die tak kan alleen via een pull request veran
 
 - Schrijfregels voor sitetekst: geen gedachtestreepjes, geen tarieven, geen citaten met namen of functies, professioneel maar niet stijf Nederlands.
 - Wettelijke claims eerst controleren tegen de officiële bron of de VP-kennisbank, met datum.
+- `vertrouwenspersoon-verplicht.html`: werk bij elke controle van de wetstand ook de maand bij in `<title>` en `og:title` ("Stand december 2026").
 - Nooit VP-dossiers, casussen of namen van melders in deze repository. Deze repository is openbaar.
 - Op de server staat `.ftp-deploy-sync-state.json`. Dat bestand niet verwijderen; de upload houdt daarmee bij wat er al staat.
 
