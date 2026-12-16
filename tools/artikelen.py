@@ -126,10 +126,15 @@ def platte_tekst(tekst):
     return re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", tekst)
 
 
+def zonder_knipoog(tekst):
+    """Emoticons als ;) en :) passen in het artikel, niet in een fragment op een overzicht."""
+    return re.sub(r"\s*[;:]-?\)", "", tekst).strip()
+
+
 def intro(art, lengte=170):
-    tekst = platte_tekst(art["tekstregels"][0])
+    tekst = zonder_knipoog(platte_tekst(art["tekstregels"][0]))
     if len(tekst) < 90 and len(art["tekstregels"]) > 1:
-        tekst += " " + platte_tekst(art["tekstregels"][1])
+        tekst += " " + zonder_knipoog(platte_tekst(art["tekstregels"][1]))
     if len(tekst) <= lengte:
         return tekst
     kort = tekst[:lengte].rsplit(" ", 1)[0].rstrip(",;:.!?\"' ")
