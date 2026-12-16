@@ -12,7 +12,7 @@
 .home-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .home-hero h1{font-size:clamp(2.5rem,5.2vw,4rem);line-height:1.06;color:var(--ink-text);overflow-wrap:break-word;min-width:0}
 .home-hero h1 span{display:block}
-.home-hero .lead{margin-top:24px;font-size:19px;line-height:1.6;max-width:30ch;color:var(--paper-text)}
+.home-hero .lead{margin-top:24px;font-size:19px;line-height:1.6;max-width:36ch;color:var(--paper-text)}
 .home-hero .ctas{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap}
 .home-hero .btn-primary{background:var(--sage-deep);border-color:var(--sage-deep);color:var(--cream)}
 .home-hero .btn-primary:hover{background:var(--ink);border-color:var(--ink);color:var(--cream)}
@@ -75,4 +75,24 @@
   .dienst-rij{gap:24px;padding-block:40px}
   .dienst-rij:nth-of-type(even) .fig{order:0}
   .fig{max-width:320px}
+}
+
+/* ---------- Bewijsstrook onder de hero (ronde 5) ---------- */
+.bewijs{background:var(--paper);border-bottom:1px solid var(--hair);padding-block:0}
+.bewijs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding-block:52px}
+.bewijs-item{padding:4px 32px;border-left:1px solid var(--hair)}
+.bewijs-item:first-child{padding-left:0;border-left:0}
+.bewijs-label{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--muted)}
+.bewijs-label::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--k)}
+.bewijs-cijfer{font-family:var(--font-display);font-weight:500;font-size:clamp(1.7rem,2.6vw,2.15rem);line-height:1.1;color:var(--ink-text);margin:10px 0 8px}
+.bewijs-item p:not(.bewijs-label):not(.bewijs-cijfer){font-size:15.5px;line-height:1.55;color:var(--paper-text);max-width:34ch}
+.bewijs-item a{display:inline-block;margin-top:12px;font-size:14.5px;color:var(--kt);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+.bewijs-item a:hover{color:var(--ink-text)}
+.bewijs .k-blue{--k:var(--blue);--kt:var(--blue-deep)}
+.bewijs .k-amber{--k:var(--amber);--kt:var(--amber-deep)}
+.bewijs .k-sage{--k:var(--sage);--kt:var(--sage-deep)}
+@media (max-width:860px){
+  .bewijs-grid{grid-template-columns:1fr;padding-block:28px}
+  .bewijs-item{padding:20px 0;border-left:0;border-top:1px solid var(--hair)}
+  .bewijs-item:first-child{border-top:0;padding-top:4px}
 }
