@@ -99,9 +99,9 @@ def kop(s, naam):
 
 def navigatie(s, naam):
     c = KENNISBANKEN[naam]
-    nav = ('<nav class="kb-nav" aria-label="Site"><a class="kb-hide" href="index.html">Home</a>'
-           f'<a class="kb-hide" href="{c["dienst"]}">Dienst</a><a class="kb-hide" href="kennis.html">Kennis</a>'
-           '<a class="kb-hide" href="artikelen/">Artikelen</a>'
+    nav = ('<nav class="kb-nav" aria-label="Site"><a class="kb-hide" href="index.html#diensten">Diensten</a>'
+           '<a class="kb-hide" href="index.html#over-daan">Over Daan</a><a class="kb-hide" href="index.html#werkwijze">Werkwijze</a>'
+           '<a class="kb-hide" href="kennis.html">Kennis</a><a class="kb-hide" href="artikelen/">Artikelen</a>'
            f'<a class="kb-cta" href="index.html?onderwerp={c["onderwerp"]}#contact">Neem contact op</a></nav>')
     s2, n = re.subn(r'<nav class="kb-nav"[^>]*>.*?</nav>', nav, s, count=1, flags=re.S)
     if not n:
@@ -114,6 +114,16 @@ def navigatie(s, naam):
         i = s2.index("</style>")
         s2 = s2[:i] + NAV_CSS + s2[i:]
     return s2
+
+
+def huisstijl(s):
+    """De kennisbank in de stijl van de rest van de site: licht, rustige labels, geen zijstrepen.
+    De opmaak staat in site/kennisbank.css, dat na de stijlen van de kennisbank wordt geladen."""
+    # "Zonder Oordeel · Kennisbank" boven de kop wordt alleen de dienstnaam; de kop zegt al dat het een kennisbank is.
+    s = re.sub(r'(<div class="eyebrow"><span class="rule"></span>[^<]*?) · Kennisbank</div>', r'\1</div>', s, count=1)
+    if 'href="kennisbank.css"' not in s:
+        s = s.replace("</head>", '<link rel="stylesheet" href="kennisbank.css">\n</head>', 1)
+    return s
 
 
 def goatcounter(s):
@@ -207,7 +217,7 @@ def main():
     bron = {}
     for naam in namen:
         s = open(os.path.join(SITE, naam), encoding="utf-8").read()
-        s = goatcounter(navigatie(kop(s, naam), naam))
+        s = huisstijl(goatcounter(navigatie(kop(s, naam), naam)))
         bron[naam] = s
         # Tijdelijk wegschrijven, zodat de momentopname met de juiste kop en navigatie draait.
         if not alleen_check:
