@@ -17,7 +17,7 @@
 .home-hero .btn-primary{background:var(--sage-deep);border-color:var(--sage-deep);color:var(--cream)}
 .home-hero .btn-primary:hover{background:var(--ink);border-color:var(--ink);color:var(--cream)}
 
-.venn{position:relative;width:100%;max-width:520px;justify-self:end;aspect-ratio:1/0.92}
+.venn{position:relative;width:100%;max-width:520px;justify-self:end;aspect-ratio:1/0.92;margin-top:64px}
 .venn svg{width:100%;height:100%;overflow:visible}
 .venn .c{mix-blend-mode:multiply;transition:transform .9s var(--ease),opacity .35s var(--ease)}
 .venn .fill{opacity:.66}
@@ -28,8 +28,8 @@
 .venn-label{position:absolute;font-size:15px;line-height:1.35;text-decoration:none;color:var(--ink-text);max-width:17ch;transition:color .2s var(--ease)}
 .venn-label small{display:block;color:var(--muted);font-size:14px}
 .venn-label:hover,.venn-label:hover small{color:var(--sage-deep)}
-.l-blue{left:-4%;top:2%}
-.l-amber{right:-2%;top:2%;text-align:right}
+.l-blue{left:0;top:-64px}
+.l-amber{right:0;top:-64px;text-align:right}
 .l-sage{left:58%;bottom:-6%}
 
 @media (prefers-reduced-motion:no-preference){
