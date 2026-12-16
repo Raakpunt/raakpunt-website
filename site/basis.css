@@ -29,7 +29,7 @@ html,body{overflow-x:clip}
     .dienst-hero .num,.dienst-panel .num,.dienst-panel .tag,.dienst-minor .num,.dienst-minor .tag,
     .werkwijze-step .num,.taak .num,.org-grid .num,.photo-caption,.form-group label,
     .wet-label,.wet-check,.tijdlijn-datum,.hulp-label,.vergelijk-kaart .tag,.situatie .tag,
-    .art-card .tag,.art-reeks,.qa .refs .lbl,.wz .res .lbl,.kennis-kaart .k-soort,.weg-kaart .weg-soort,.vg-tekst){
+    .art-card .tag,.art-reeks,.qa .refs .lbl,.wz .res .lbl,.kennis-kaart .k-soort,.weg-kaart .weg-soort,.vg-tekst,.res-gegund,.res-les-kop){
   font-family:var(--font-body);
   font-size:14px;
   font-weight:500;

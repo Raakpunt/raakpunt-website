@@ -722,7 +722,7 @@
     D.vragen.forEach(function(v){ segs[v.id].classList.toggle('klaar', v.id in a); });
     Object.keys(groepen).forEach(function(t){ groepen[t].classList.toggle('klaar', D.vragen.every(function(v){ return v.t !== t || v.id in a; })); });
     if (rest){
-      uitEl.innerHTML = '<div class="uitslag-leeg"><div class="eyebrow">Je uitkomst</div><p>Beantwoord alle acht vragen. Je uitkomst verschijnt hier, met per thema een korte toelichting.</p><p style="margin-top:12px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--blue-deep);">Nog '+rest+' '+(rest===1?'vraag':'vragen')+' te gaan</p></div>';
+      uitEl.innerHTML = '<div class="uitslag-leeg"><div class="eyebrow">Je uitkomst</div><p>Beantwoord alle acht vragen. Je uitkomst verschijnt hier, met per thema een korte toelichting.</p><p class="vg-tekst" style="margin-top:12px;">Nog '+rest+' '+(rest===1?'vraag':'vragen')+' te gaan</p></div>';
       return;
     }
     var totaal = 0, per = {A:0,B:0,C:0,D:0};
