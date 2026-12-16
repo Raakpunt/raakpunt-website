@@ -1,0 +1,28 @@
+/* Hallmark · ronde 4, kennisbank aanbestedingsrecht · zelfde richting als de rest van de site */
+/* kennisbank.css: alleen voor kennisbank-aanbestedingsrecht.html, na de stijlen in de pagina.
+   De kennisbank vertrouwenswerk krijgt dit bestand niet: die wordt elders beheerd. */
+:root{--onhero:var(--ink);--headbg:var(--bg)}
+html,body{overflow-x:clip}
+
+/* Hero: licht in plaats van een blauw verloop */
+.hero{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+.hero .lead{color:var(--text)}
+.hint{color:var(--muted)}
+.facts{border-top-color:var(--line)}
+.fact span{color:var(--muted)}
+.waarom{border-top-color:var(--line)}
+.waarom li{color:var(--text)}
+.search{border-color:rgba(32,38,26,.32);background:#fff}
+
+/* Kopbalk effen in plaats van wazig */
+header{backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* Labels in de gewone letter, zonder kapitalen of spatiëring. Nummers van artikelen en bronnen blijven in de codeletter. */
+:is(.eyebrow,.hero .eyebrow,nav.rub .eyebrow,.grp-head .eyebrow,.ing .eyebrow,dl.meta dt,.qa .refs .lbl,.wz .res .lbl){
+  font-family:var(--fb);font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;opacity:1}
+.eyebrow .rule{display:none}
+:is(.tag,.qa .qt span,.cl .cl-flag,.wz .wz-flag){font-family:var(--fb);font-size:13px;border-radius:999px}
+
+/* Geen gekleurde streep langs de linkerkant van onderwerpen en vragen */
+:is(.topic,.qa){border-left:0;border-top:1px solid var(--line)}
+.note{border-left:0;border:1px solid var(--line);border-radius:6px}

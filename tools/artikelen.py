@@ -35,16 +35,17 @@ REEKSEN = {
 
 EXTRA_CSS = """
   /* ---------- ARTIKELEN ---------- */
-  .art-hero{background:var(--ink);color:var(--cream);padding-block:0;}
+  .art-hero{background:var(--cream);color:var(--ink-text);padding-block:0;border-bottom:1px solid rgba(32,38,26,.14);}
   .art-hero .wrap{padding-block:72px 60px;}
   @media (max-width:640px){ .art-hero .wrap{padding-block:48px 40px;} .art-body p{font-size:17px;} }
-  .art-hero .eyebrow{color:var(--sage-pale);margin-bottom:20px;display:flex;align-items:center;gap:10px;}
-  .art-hero .eyebrow .rule{width:34px;height:1px;background:currentColor;display:inline-block;opacity:.65;}
-  .art-hero h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.1;color:var(--cream);max-width:24ch;}
+  .art-label{display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:15px;color:var(--paper-text);}
+  .art-label::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--kleur,var(--sage));}
+  .k-amber{--kleur:var(--amber);} .k-blue{--kleur:var(--blue);} .k-sage{--kleur:var(--sage);}
+  .art-hero h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.1;color:var(--ink-text);max-width:24ch;}
   .art-hero.long h1{font-size:clamp(1.7rem,3.4vw,2.4rem);max-width:34ch;}
-  .art-hero p.lead{margin-top:22px;font-size:18px;line-height:1.65;color:#DCE3D1;max-width:60ch;}
-  .art-meta{margin-top:24px;font-size:14.5px;color:#C9D0BC;}
-  .art-meta a{color:var(--sage-pale);}
+  .art-hero p.lead{margin-top:22px;font-size:18px;line-height:1.65;color:var(--paper-text);max-width:60ch;}
+  .art-meta{margin-top:24px;font-size:14.5px;color:var(--paper-text);}
+  .art-meta a{color:var(--sage-deep);}
   .art-body{padding-block:64px 40px;}
   .art-body p{max-width:66ch;font-size:18px;line-height:1.75;color:var(--ink-text);margin:0 0 20px;}
   .art-body a{color:var(--sage-deep);}
@@ -61,9 +62,9 @@ EXTRA_CSS = """
   .art-nav{display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;max-width:66ch;margin-top:44px;padding-top:22px;border-top:1px solid rgba(32,38,26,.14);font-size:15px;}
   .art-nav a{color:var(--sage-deep);font-weight:600;text-decoration:none;}
   .art-nav a:hover{text-decoration:underline;}
-  .art-nav span{display:block;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--paper-text);opacity:.75;margin-bottom:4px;font-weight:500;}
+  .art-nav span{display:block;font-size:14px;color:var(--paper-text);margin-bottom:4px;font-weight:500;}
   .art-filter{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px;}
-  .art-filter button{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.04em;padding:9px 14px;min-height:40px;border:1px solid var(--sage-deep);background:transparent;color:var(--sage-deep);cursor:pointer;}
+  .art-filter button{font-family:var(--font-body);font-size:15px;padding:8px 16px;min-height:40px;border:1px solid var(--sage-deep);border-radius:999px;background:transparent;color:var(--sage-deep);cursor:pointer;transition:background-color .2s,color .2s;}
   .art-filter button[aria-pressed="true"]{background:var(--sage-deep);color:var(--cream);}
   .art-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2px;background:rgba(32,38,26,.08);}
   .art-card{background:var(--cream-deep);border-left:3px solid var(--sage);padding:28px 30px;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;}
@@ -71,7 +72,7 @@ EXTRA_CSS = """
   .art-card.blue{border-left-color:var(--blue);}
   .art-card.sage{border-left-color:var(--sage);}
   .art-card:hover h3{text-decoration:underline;}
-  .art-card .tag{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--paper-text);opacity:.8;}
+  .art-card .tag{font-size:14px;color:var(--paper-text);}
   .art-card h3{font-size:1.3rem;line-height:1.25;color:var(--ink);}
   .art-card p{margin:0;font-size:15px;color:var(--paper-text);}
   .art-card .lees{margin-top:auto;font-weight:600;font-size:14.5px;color:var(--sage-deep);}
@@ -255,9 +256,9 @@ def bouw_artikel(art, arts):
     lang = " long" if len(art["titel"]) > 70 else ""
     inhoud = f"""<section class="art-hero{lang}">
   <div class="wrap">
-    <div class="eyebrow"><span class="rule"></span>Artikelen · {html.escape(art["rubriek"])}</div>
+    <div class="art-label k-{RUBRIEKEN.get(art["rubriek"], "sage")}">{html.escape(art["rubriek"])}</div>
     <h1>{html.escape(art["titel"])}</h1>
-    <p class="art-meta">{datum_nl(art["datum"])} · Eerder verschenen op <a href="{linkedin}" target="_blank" rel="noopener">LinkedIn</a></p>
+    <p class="art-meta">{datum_nl(art["datum"])}, eerder verschenen op <a href="{linkedin}" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
 </section>
 
@@ -299,7 +300,6 @@ def bouw_overzicht(arts):
     kaarten = "\n".join(kaart(a, "") for a in arts)
     inhoud = f"""<section class="art-hero">
   <div class="wrap">
-    <div class="eyebrow"><span class="rule"></span>Artikelen</div>
     <h1>Artikelen</h1>
     <p class="lead">Wat ik zie en leer in mijn werk als vertrouwenspersoon en tenderschrijver, en over de weg naar Raakpunt. Eerder verschenen op LinkedIn.</p>
   </div>
@@ -337,7 +337,6 @@ def bouw_homepageblok(arts):
 <section class="light-section" id="artikelen">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">Artikelen</div>
       <h2>Wat ik zie en leer in mijn werk</h2>
     </div>
     <div class="art-cards">

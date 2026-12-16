@@ -546,6 +546,7 @@
 </style>
 
 <link rel="stylesheet" href="basis.css">
+<link rel="stylesheet" href="dienst.css">
 </head>
 <body>
 <header>
@@ -578,14 +579,14 @@
   </div>
 </header>
 
-<section class="dienst-hero blue">
+<section class="dienst-hero licht">
   <div class="wrap dienst-hero-inner">
-    <div class="num"><span class="rule"></span>Van Wens tot Winst: tenderschrijven en tendermanagement</div>
+    <div class="dienst-naam k-blue">Van Wens tot Winst</div>
     <h1>Moet ik op deze aanbesteding inschrijven?</h1>
     <p class="lead">Een goede inschrijving kost tijd. Voordat je begint, wil je weten of die tijd zich kan terugbetalen. Beantwoord acht korte vragen over de opdracht, de eisen, je winkans en je capaciteit, en zie direct of inschrijven kansrijk lijkt. Je antwoorden worden nergens opgeslagen.</p>
     <div class="ctas">
       <a class="btn btn-primary" href="#check">Start de check</a>
-      <a class="btn btn-ghost" href="kennisbank-aanbestedingsrecht.html" style="color:var(--cream);">Kennisbank aanbestedingsrecht</a>
+      <a class="btn btn-dark" href="kennisbank-aanbestedingsrecht.html">Kennisbank aanbestedingsrecht</a>
     </div>
   </div>
 </section>
@@ -721,7 +722,7 @@
     D.vragen.forEach(function(v){ segs[v.id].classList.toggle('klaar', v.id in a); });
     Object.keys(groepen).forEach(function(t){ groepen[t].classList.toggle('klaar', D.vragen.every(function(v){ return v.t !== t || v.id in a; })); });
     if (rest){
-      uitEl.innerHTML = '<div class="uitslag-leeg"><div class="eyebrow">Je uitkomst</div><p>Beantwoord alle acht vragen. Je uitkomst verschijnt hier, met per thema een korte toelichting.</p><p style="margin-top:12px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--blue-deep);">Nog '+rest+' '+(rest===1?'vraag':'vragen')+' te gaan</p></div>';
+      uitEl.innerHTML = '<div class="uitslag-leeg"><div class="eyebrow">Je uitkomst</div><p>Beantwoord alle acht vragen. Je uitkomst verschijnt hier, met per thema een korte toelichting.</p><p class="vg-tekst" style="margin-top:12px;">Nog '+rest+' '+(rest===1?'vraag':'vragen')+' te gaan</p></div>';
       return;
     }
     var totaal = 0, per = {A:0,B:0,C:0,D:0};

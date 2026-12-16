@@ -25,6 +25,13 @@
 .f-amber,.f-amber [data-hairline]{--hl-plate:var(--cream);--hl-mid:var(--amber-deep);--hl-edge:var(--ink-text);--hl-hi:var(--amber);--hl-lo:var(--amber-pale)}
 .f-sage,.f-sage [data-hairline]{--hl-plate:var(--cream);--hl-mid:var(--sage-deep);--hl-edge:var(--ink-text);--hl-hi:var(--sage);--hl-lo:var(--sage-pale)}
 
+/* Achtergrondpagina's: dezelfde lichte hero, alleen tekst */
+.dienst-hero.licht .dienst-hero-inner{padding-block:72px 88px;max-width:1180px}
+.dienst-hero.licht .dienst-hero-inner h1{max-width:22ch}
+.dienst-hero.licht .dienst-hero-inner h1{margin-top:12px}
+.hero-link{color:var(--ink-text);text-decoration:none;border-bottom:1px solid var(--hair-strong);padding-bottom:2px;transition:border-color .2s var(--ease)}
+.hero-link:hover{border-color:var(--ink-text)}
+
 /* De hulpkaarten onder de hero: een dunne lijn bovenaan in plaats van een dikke balk, en niet verspringen */
 .hulp-kaart{border-top-width:2px}
 .hulp-kaart:hover{transform:none}
@@ -32,4 +39,5 @@
 @media (max-width:860px){
   .dienst-hero-grid{grid-template-columns:minmax(0,1fr);padding-block:48px 72px;gap:24px}
   .fig{max-width:280px}
+  .dienst-hero.licht .dienst-hero-inner{padding-block:48px 64px}
 }
