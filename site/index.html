@@ -497,6 +497,8 @@
   .art-more{margin-top:30px;}
 </style>
 <link rel="stylesheet" href="basis.css">
+<link rel="stylesheet" href="home.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <header>
@@ -529,27 +531,27 @@
   </div>
 </header>
 
-<section class="hero">
-  <div class="hero-bg-texture"></div>
-  <div class="wrap hero-grid">
+<section class="home-hero">
+  <div class="wrap home-hero-grid">
     <div>
-            <h1>Scherp analyseren.<br><em>Mensen zien.</em><br>Vertrouwen geven.</h1>
-      <p class="lead">Twintig jaar in het bankwezen, vijftien daarvan bij ABN AMRO, leerden me cijfers en risico's scherp te analyseren en tegelijk de mensen erachter te zien. Die corporate ervaring en scherpte zet ik nu in als organisatieadviseur, van een overtuigende aanbesteding tot tijdelijk een verbindende teamlead, en als extern vertrouwenspersoon voor iedere medewerker die een onafhankelijk aanspreekpunt nodig heeft.</p>
+      <h1><span>Scherp analyseren.</span><span>Mensen zien.</span><span>Vertrouwen geven.</span></h1>
+      <p class="lead">Twintig jaar bankwezen leerde me cijfers scherp te lezen en de mensen erachter te zien.</p>
       <div class="ctas">
         <a class="btn btn-primary" href="#diensten">Ontdek de praktijken</a>
-        <a class="btn btn-ghost" href="#over-daan" style="color:var(--cream);">Over Daan</a>
+        <a class="btn btn-dark" href="#over-daan">Over Daan</a>
       </div>
     </div>
-    <div class="venn-wrap">
-      <svg viewBox="0 0 480 480" aria-labelledby="venn-title" role="img">
-        <title id="venn-title">Drie overlappende cirkels die om het raakpunt heen bewegen</title>
-        <g class="venn-orbit">
-          <circle class="venn-circle venn-c1" cx="188" cy="190" r="140" fill="#6E93A6"/>
-          <circle class="venn-circle venn-c2" cx="292" cy="190" r="140" fill="#E0AE55"/>
-          <circle class="venn-circle venn-c3" cx="240" cy="288" r="140" fill="#9BAE72"/>
-        </g>
-        <circle cx="240" cy="222" r="22" fill="#33401D"/>
+    <div class="venn" id="venn">
+      <svg viewBox="0 0 400 368" role="img" aria-labelledby="venn-title">
+        <title id="venn-title">Drie cirkels voor organisatieadvies, vertrouwenswerk en coaching, die elkaar raken in één punt</title>
+        <g class="c" data-k="blue" data-dx="-1" data-dy="-0.6"><circle class="fill" cx="150" cy="140" r="118" fill="var(--blue-soft)"/><circle class="ring" pathLength="100" cx="150" cy="140" r="118" stroke="var(--blue-deep)"/></g>
+        <g class="c" data-k="amber" data-dx="1" data-dy="-0.6"><circle class="fill" cx="250" cy="140" r="118" fill="var(--amber-pale)"/><circle class="ring" pathLength="100" cx="250" cy="140" r="118" stroke="var(--amber-deep)"/></g>
+        <g class="c" data-k="sage" data-dx="0" data-dy="1"><circle class="fill" cx="200" cy="226" r="118" fill="var(--sage-pale)"/><circle class="ring" pathLength="100" cx="200" cy="226" r="118" stroke="var(--sage-deep)"/></g>
+        <circle class="dot" cx="200" cy="170" r="7"/>
       </svg>
+      <a class="venn-label l-blue" data-k="blue" href="#organisatieadvies">Van Wens tot Winst<small>Organisatieadvies en tenders</small></a>
+      <a class="venn-label l-amber" data-k="amber" href="#vertrouwenspersoon">Zonder Oordeel<small>Extern vertrouwenspersoon</small></a>
+      <a class="venn-label l-sage" data-k="sage" href="#coaching">Hard op Zacht<small>Coaching en training</small></a>
     </div>
   </div>
 </section>
@@ -557,40 +559,39 @@
 <section class="light-section" id="diensten">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">Drie namen, één raakpunt</div>
       <h2>Waar het samenkomt, wordt het scherper.</h2>
+      <p class="intro">Scherpte, verbinding en vertrouwen: overal hetzelfde fundament, telkens een andere vorm.</p>
     </div>
-  </div>
-  <div class="diensten-stage">
-    <div class="dienst-panel blue">
-      <div class="num">Organisatieadvies en tenderschrijven</div>
-      <h3>Van Wens tot Winst</h3>
-      <p>Organisatieadvies is waar ik corporate ervaring en scherpte het hardst laat werken. Bij een belangrijke aanbesteding schrijf ik de teksten die het verschil maken en aansluiten bij de wensen van de aanbestedende dienst. Bij een verandertraject of een tijdelijke overbrugging stap ik in als interimmanager of adviseur, en breng ik diezelfde ervaring en scherpte mee naar de organisatie zelf. Beide voorbeelden bestaan uit dezelfde facetten: een situatie doorgronden, en daar een overtuigend verhaal of een overtuigende aanpak tegenover zetten.</p>
-      <div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center;">
-        <a class="more" href="dienst-organisatieadvies.html" style="margin-top:0;">Meer over organisatieadvies →</a>
-        <a class="btn btn-ghost" href="kennisbank-aanbestedingsrecht.html" style="color:var(--cream);">Kennisbank aanbestedingsrecht</a>
-      </div>
-    </div>
-    <div class="dienst-panel amber">
-      <div class="num">Extern vertrouwenspersoon</div>
-      <h3>Zonder Oordeel</h3>
-      <p>Wat ik vanuit mijn omgeving het vaakst terughoor, is dat mensen zich gehoord en gezien voelen wanneer ik met ze spreek. Zeker wanneer het gaat om gevoelige onderwerpen als grensoverschrijdend gedrag of integriteitskwesties is het van groot belang dat mensen hun verhaal in vertrouwen kwijt kunnen, bij iemand die hen bijstaat in het kiezen van de juiste volgende stap. Ik ben een onafhankelijke, opgeleide vertrouwenspersoon voor jouw organisatie, bereikbaar voor iedere medewerker en gebonden aan geheimhouding, met vooraf heldere afspraken over de zeldzame situaties waarin de wet iets anders voorschrijft. Een wetsvoorstel dat een vertrouwenspersoon verplicht maakt voor werkgevers met tien of meer werknemers ligt bij de Eerste Kamer. Een ingangsdatum is er nog niet, toch zetten steeds meer werkgevers het nu al op de agenda.</p>
-      <div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center;">
-        <a class="more" href="dienst-vertrouwenspersoon.html" style="margin-top:0;">Meer over vertrouwenspersoon →</a>
-        <a class="btn btn-ghost" href="kennisbank-vertrouwenswerk.html" style="color:var(--cream);">Kennisbank vertrouwenswerk</a>
-      </div>
-    </div>
-    <div class="seam">
-      <p>Scherpte, verbinding en vertrouwen: overal hetzelfde fundament, telkens een andere vorm.</p>
-    </div>
-    <div class="dienst-minor">
+
+    <div class="dienst-rij" id="organisatieadvies">
+      <div class="fig f-blue" data-figure="settle" data-label="Losse tegels die in een heldere structuur schuiven"></div>
       <div>
-        <div class="num">Coaching en training</div>
-        <h4>Hard op Zacht</h4>
-        <div class="tag">Niet de hoofdfocus, wel onderdeel van Raakpunt</div>
+        <div class="dienst-naam k-blue">Organisatieadvies en tenderschrijven</div>
+        <h3>Van Wens tot Winst</h3>
+        <p>Bij een belangrijke aanbesteding schrijf ik de teksten die het verschil maken en aansluiten bij de wensen van de aanbestedende dienst. Bij een verandertraject of een tijdelijke overbrugging stap ik in als interimmanager of adviseur.</p>
+        <div class="dienst-links"><a href="dienst-organisatieadvies.html">Meer over organisatieadvies</a><a href="kennisbank-aanbestedingsrecht.html">Kennisbank aanbestedingsrecht</a></div>
       </div>
-      <p>Daarnaast train en coach ik op individueel of teamverband op maat, met een focus op sociale veiligheid en moeilijke gesprekken. Voor meer informatie, neem contact met me op.</p>
-      <a class="more" href="dienst-coaching-en-training.html" style="color:var(--sage-deep);">Meer over coaching →</a>
+    </div>
+
+    <div class="dienst-rij" id="vertrouwenspersoon">
+      <div class="fig f-amber" data-figure="stoelen" data-label="Twee stoelen aan een lage tafel; de tweede draait bij en schuift aan"></div>
+      <div>
+        <div class="dienst-naam k-amber">Extern vertrouwenspersoon</div>
+        <h3>Zonder Oordeel</h3>
+        <p>Een onafhankelijke, opgeleide vertrouwenspersoon voor jouw organisatie, bereikbaar voor iedere medewerker en gebonden aan geheimhouding. Mensen kunnen hun verhaal kwijt bij iemand die naast hen staat bij de volgende stap.</p>
+        <div class="dienst-links"><a href="dienst-vertrouwenspersoon.html">Meer over vertrouwenspersoon</a><a href="kennisbank-vertrouwenswerk.html">Kennisbank vertrouwenswerk</a><a href="vertrouwenspersoon-verplicht.html">Wordt het verplicht?</a></div>
+      </div>
+    </div>
+
+    <div class="dienst-rij" id="coaching">
+      <div class="fig f-sage" data-figure="terrain" data-label="Pilaren die rond de cursor omhoog komen"></div>
+      <div>
+        <div class="dienst-naam k-sage">Coaching en training</div>
+        <h3>Hard op Zacht</h3>
+        <p>Training en coaching, individueel of voor een team, met een focus op sociale veiligheid en moeilijke gesprekken.</p>
+        <p class="noot">Niet de hoofdfocus, wel onderdeel van Raakpunt.</p>
+        <div class="dienst-links"><a href="dienst-coaching-en-training.html">Meer over coaching</a></div>
+      </div>
     </div>
   </div>
 </section>
@@ -872,5 +873,7 @@
 <!-- Bezoekers tellen zonder cookies of persoonsgegevens (GoatCounter) -->
 <script data-goatcounter="https://raakpunt.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="whatsapp-knop.js" defer></script>
+<script src="js/hairline-stoelen.js"></script>
+<script type="module" src="js/home.js"></script>
 </body>
 </html>
