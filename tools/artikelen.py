@@ -331,7 +331,7 @@ def bouw_overzicht(arts):
   }});}});
 }})();
 </script>"""
-    beschrijving = "Artikelen van Daan Kamerbeek (Raakpunt) over vertrouwenswerk, sociale veiligheid, tenderschrijven en de weg naar een eigen praktijk."
+    beschrijving = "Artikelen van Daan Kamerbeek (Raakpunt) over vertrouwenswerk, sociale veiligheid, tenderschrijven en de weg naar een eigen bedrijf."
     extra = f'<meta property="og:type" content="website">\n<meta property="og:image" content="{DOMEIN}/og-raakpunt.jpg">\n'
     return pagina("Artikelen | Raakpunt", beschrijving, f"{DOMEIN}/artikelen/", inhoud, extra)
 
