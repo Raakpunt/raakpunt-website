@@ -75,6 +75,12 @@ header{
 .btn:active{transform:scale(.98)}
 :is(button,input,select,textarea):disabled{opacity:.5;cursor:not-allowed}
 
+/* Werkwijze: een lijn met stippen in plaats van genummerde vakken; de nummers blijven voor schermlezers */
+.werkwijze-step .num{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.werkwijze-step{position:relative;padding-top:48px}
+.werkwijze-step::before{content:"";position:absolute;top:22px;left:0;right:0;height:1px;background:rgba(245,241,230,0.35)}
+.werkwijze-step::after{content:"";position:absolute;top:17px;left:28px;width:11px;height:11px;border-radius:50%;background:var(--sage-pale)}
+
 /* Zichtbare focus voor toetsenbordgebruikers, direct en zonder animatie */
 :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
   outline:2px solid var(--focus);
