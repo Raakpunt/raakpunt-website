@@ -183,6 +183,7 @@ def pagina(titel, beschrijving, canoniek, inhoud, extra_head=""):
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 {extra_head}<style>{stijl}{EXTRA_CSS}</style>
+<link rel="stylesheet" href="../basis.css">
 </head>
 <body>
 <!-- Gegenereerd door tools/artikelen.py; wijzig de bron in content/artikelen. -->

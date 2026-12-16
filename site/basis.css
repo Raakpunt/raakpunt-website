@@ -1,0 +1,88 @@
+/* Hallmark · ronde 1 van het herontwerp, polish · richting: rustig, precies, warm */
+/*
+  basis.css: de gedeelde laag voor alle pagina's van raakpunt.com.
+  Wordt na de stijlen in elke pagina geladen en gaat daar dus overheen.
+  Ronde 1: rustige labels, geen gekleurde zijstrepen, geen wazige kopbalk,
+  koppen in een lichter gewicht, knoppen die niet verspringen, en zichtbare
+  focus voor wie met het toetsenbord werkt.
+  Niet voor de twee kennisbanken: die hebben hun eigen opmaak.
+*/
+:root{
+  --hair:rgba(32,38,26,0.14);
+  --hair-strong:rgba(32,38,26,0.32);
+  --focus:#C08A2E;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+/* Breedte afkappen zonder de vaste kopbalk te breken */
+html,body{overflow-x:clip}
+
+/* Koppen: een gewicht lichter, zonder cursief accentwoord */
+/* :is() met een klasse erin, zodat ook koppen met een eigen regel meegaan */
+:is(h1,h2,h3,h4,.hero h1,.dienst-panel h3){font-weight:500}
+:is(.hero h1,h1,h2,h3) em{font-style:normal;font-weight:inherit;color:inherit}
+
+/* Labels: in de gewone letter, kleine letters, zonder spatiëring.
+   :is() geeft elke regel hier hetzelfde gewicht als de zwaarste, zodat hij
+   de stijl in de pagina altijd overschrijft. */
+:is(.eyebrow,.hero-eyebrow,.section-head .eyebrow,.contact-item .eyebrow,
+    .dienst-hero .num,.dienst-panel .num,.dienst-panel .tag,.dienst-minor .num,.dienst-minor .tag,
+    .werkwijze-step .num,.taak .num,.org-grid .num,.photo-caption,.form-group label,
+    .wet-label,.wet-check,.tijdlijn-datum,.hulp-label,.vergelijk-kaart .tag,.situatie .tag,
+    .art-card .tag,.art-reeks,.qa .refs .lbl,.wz .res .lbl){
+  font-family:var(--font-body);
+  font-size:14px;
+  font-weight:500;
+  letter-spacing:0;
+  text-transform:none;
+}
+.hero-eyebrow .rule{display:none}
+
+/* Kwaliteiten en kenmerken als rustige tekstlabels in plaats van codelabels */
+:is(.tagcloud span,.feature-tags span){
+  font-family:var(--font-body);
+  font-size:14px;
+  letter-spacing:0;
+  text-transform:none;
+  border-radius:999px;
+}
+
+/* Geen gekleurde streep langs de linkerkant */
+:is(.art-card,.vergelijk-kaart,.voorwie-item,.res-les,.vraag,.nodig-lijst li,.art-reeks){
+  border-left:0;
+  border-top:1px solid var(--hair);
+}
+:is(.pull-quote,.citaat){
+  border-left:0;
+  padding-left:0;
+}
+:is(.wet-status,.bronnen){
+  border-left:0;
+  border:1px solid var(--amber-pale);
+  border-radius:6px;
+}
+
+/* De kopbalk: effen in plaats van doorschijnend en wazig */
+header{
+  background:var(--cream);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+
+/* Knoppen: alleen kleur bij hover, een klein indrukken bij klikken */
+.btn{transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .12s var(--ease)}
+.btn:hover{transform:none}
+.btn:active{transform:scale(.98)}
+:is(button,input,select,textarea):disabled{opacity:.5;cursor:not-allowed}
+
+/* Zichtbare focus voor toetsenbordgebruikers, direct en zonder animatie */
+:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+  outline:2px solid var(--focus);
+  outline-offset:3px;
+  transition:none;
+}
+
+/* Minder beweging als de bezoeker daarom vraagt */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
