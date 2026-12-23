@@ -42,3 +42,8 @@ header{backdrop-filter:none;-webkit-backdrop-filter:none}
 /* Knoppen en tabs: alleen kleur bij hover, zichtbare focus */
 :is(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Regel "Lees ook" onder de strook Wat je hier vindt */
+.kb-verder{display:flex;flex-wrap:wrap;gap:8px 22px;margin:20px 0 0;font-size:15px;color:var(--text)}
+.kb-verder span{font-weight:600}
+.kb-verder a{color:var(--text);font-weight:600;text-decoration:underline;text-underline-offset:3px}
