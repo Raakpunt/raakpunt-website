@@ -8,6 +8,7 @@ leesbaar zonder JavaScript:
 1. Kop: titel met " | Raakpunt", canonical, favicons en deelgegevens.
 2. Navigatie bovenaan: Home, Dienst, Kennis, Artikelen en Neem contact op.
 3. De strook "Wat je hier vindt" onder de kerncijfers.
+   Voor de kennisbank vertrouwenswerk ook een eigen zoektitel en de regel "Lees ook".
 4. GoatCounter.
 5. Statische inhoud: kerncijfers, rubrieken, alle onderwerpen en alle vragen
    van de ingangen staan als gewone HTML in de pagina. Zoekmachines en
@@ -40,7 +41,13 @@ BOOKING = ("https://bookings.cloud.microsoft/bookwithme/user/948a0fbf51d94b419a5
            "meetingtype/SVRwCe7HMUGxuT6WGxi68g2?anonymous&amp;ismsaljsauthenabled")
 
 KENNISBANKEN = {
-    "kennisbank-vertrouwenswerk.html": {"dienst": "dienst-vertrouwenspersoon.html", "onderwerp": "vp"},
+    "kennisbank-vertrouwenswerk.html": {"dienst": "dienst-vertrouwenspersoon.html", "onderwerp": "vp",
+        # Titel en omschrijving voor zoekmachines; ze vervangen die uit het bronbestand.
+        "titel": "Vertrouwenspersoon en de Arbowet: kennisbank | Raakpunt",
+        "beschrijving": "Wat zegt de Arbowet over de vertrouwenspersoon, melden en ongewenst gedrag? Per onderwerp de kern, de officiële bron en de datum van controle.",
+        "verder": [("vertrouwenspersoon-verplicht.html", "Is een vertrouwenspersoon verplicht?"),
+                   ("wat-doet-een-extern-vertrouwenspersoon.html", "Wat doet een vertrouwenspersoon?"),
+                   ("dienst-vertrouwenspersoon.html", "Extern vertrouwenspersoon voor jouw organisatie")]},
     "kennisbank-aanbestedingsrecht.html": {"dienst": "dienst-organisatieadvies.html", "onderwerp": "tender"},
 }
 
@@ -95,6 +102,32 @@ def kop(s, naam):
         anker = d.group(0) if d else "</title>"
         s = s.replace(anker, anker + blok, 1)
     return s
+
+
+def zoektitel(s, naam):
+    """Eigen titel en omschrijving voor zoekmachines, ook in de deelgegevens."""
+    c = KENNISBANKEN[naam]
+    if "titel" in c:
+        t = html.escape(c["titel"])
+        s = re.sub(r"<title>.*?</title>", lambda m: f"<title>{t}</title>", s, count=1, flags=re.S)
+        s = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + t, s, count=1)
+    if "beschrijving" in c:
+        d = html.escape(c["beschrijving"])
+        s = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + d, s, count=1)
+        s = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + d, s, count=1)
+    return s
+
+
+def verder(s, naam):
+    """Regel met links naar de uitlegpagina's en de dienst, onder de strook "Wat je hier vindt"."""
+    s = re.sub(r'\n<p class="kb-verder">.*?</p>', "", s, count=1, flags=re.S)
+    links = KENNISBANKEN[naam].get("verder")
+    if not links:
+        return s
+    if WAAROM_HTML not in s:
+        raise SystemExit(f"{naam}: strook Wat je hier vindt niet gevonden; links niet gezet")
+    regel = "".join(f'<a href="{u}">{html.escape(t)}</a>' for u, t in links)
+    return s.replace(WAAROM_HTML, WAAROM_HTML + f'\n<p class="kb-verder"><span>Lees ook</span>{regel}</p>', 1)
 
 
 def navigatie(s, naam):
@@ -217,7 +250,7 @@ def main():
     bron = {}
     for naam in namen:
         s = open(os.path.join(SITE, naam), encoding="utf-8").read()
-        s = huisstijl(goatcounter(navigatie(kop(s, naam), naam)))
+        s = huisstijl(goatcounter(navigatie(zoektitel(kop(s, naam), naam), naam)))
         bron[naam] = s
         # Tijdelijk wegschrijven, zodat de momentopname met de juiste kop en navigatie draait.
         if not alleen_check:
@@ -227,7 +260,7 @@ def main():
     for naam in namen:
         pad = os.path.join(SITE, naam)
         oud = open(pad, encoding="utf-8").read()
-        s = waarom(statisch_invullen(bron[naam], naam, snap[naam]))
+        s = verder(waarom(statisch_invullen(bron[naam], naam, snap[naam])), naam)
         if s != oud:
             veranderd.append(naam)
             if not alleen_check:

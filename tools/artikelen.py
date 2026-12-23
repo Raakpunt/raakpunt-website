@@ -33,6 +33,20 @@ REEKSEN = {
     "als-geld-geen-rol-zou-spelen": "Reeks: Als geld geen rol zou spelen",
 }
 
+# Links onder elk artikel naar de uitleg en de dienst die erbij horen, per rubriek.
+VERDER = {
+    "Vertrouwenswerk": [
+        ("vertrouwenspersoon-verplicht.html", "Is een vertrouwenspersoon verplicht?"),
+        ("wat-doet-een-extern-vertrouwenspersoon.html", "Wat doet een vertrouwenspersoon?"),
+        ("dienst-vertrouwenspersoon.html", "Extern vertrouwenspersoon voor jouw organisatie"),
+    ],
+    "Tenderwerk": [
+        ("winnende-tendertekst-schrijven.html", "Hoe schrijf je een winnende tendertekst?"),
+        ("moet-ik-inschrijven.html", "Moet ik op deze aanbesteding inschrijven?"),
+        ("dienst-organisatieadvies.html", "Organisatieadvies en tenders"),
+    ],
+}
+
 EXTRA_CSS = """
   /* ---------- ARTIKELEN ---------- */
   .art-hero{background:var(--cream);color:var(--ink-text);padding-block:0;border-bottom:1px solid rgba(32,38,26,.14);}
@@ -55,7 +69,7 @@ EXTRA_CSS = """
   .art-body hr::after{content:"· · ·";color:var(--sage);letter-spacing:.3em;font-size:18px;}
   .art-reeks{max-width:66ch;background:var(--cream-deep);border-left:3px solid var(--sage);padding:22px 26px;margin:36px 0 0;}
   .art-reeks .eyebrow{color:var(--sage-deep);margin-bottom:10px;}
-  .art-reeks ol{margin:0;padding-left:22px;}
+  .art-reeks ol,.art-reeks ul{margin:0;padding-left:22px;}
   .art-reeks li{margin:6px 0;}
   .art-reeks li a{color:var(--ink-text);}
   .art-reeks li.nu{font-weight:600;}
@@ -251,6 +265,10 @@ def bouw_artikel(art, arts):
             for a in leden)
         reeks = (f'<aside class="art-reeks"><div class="eyebrow">{html.escape(REEKSEN.get(art["reeks"], "Reeks"))}</div>'
                  f'<ol>{items}</ol></aside>')
+    verder = ""
+    if art["rubriek"] in VERDER:
+        items = "".join(f'<li><a href="../{u}">{html.escape(t)}</a></li>' for u, t in VERDER[art["rubriek"]])
+        verder = f'<aside class="art-reeks"><div class="eyebrow">Meer over dit onderwerp</div><ul>{items}</ul></aside>'
     nav = '<nav class="art-nav" aria-label="Meer artikelen">'
     nav += (f'<div><span>Nieuwer</span><a href="{nieuwer["slug"]}.html">{html.escape(nieuwer["titel"])}</a></div>'
             if nieuwer else '<div></div>')
@@ -273,6 +291,7 @@ def bouw_artikel(art, arts):
       {chr(10).join("      " + a for a in alinea).lstrip()}
     </article>
     {reeks}
+    {verder}
     {nav}
   </div>
 </section>
